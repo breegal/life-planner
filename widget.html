@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life Planner widget</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;background:#ffe6ef;color:#3a2340;margin:0;padding:18px;line-height:1.45}
+.card{background:#fff;border-radius:20px;padding:16px;max-width:640px;margin:0 auto 14px;border:2px solid #ffb3cf}
+h1{font-size:22px;margin:0 0 6px}ol{padding-left:20px;margin:6px 0}li{margin:4px 0}
+button{font:700 18px -apple-system,system-ui;background:#ff7eb3;color:#3a2340;border:2px solid #3a2340;border-radius:999px;padding:12px 22px;width:100%;margin:8px 0}
+code{background:#ffe6ef;border-radius:6px;padding:1px 5px}pre{white-space:pre-wrap;word-break:break-all;font-size:10px;max-height:220px;overflow:auto;background:#fff7fa;border-radius:12px;padding:10px}</style></head><body>
+<div class="card"><h1>🍓 Life Planner widget v2</h1><p>Check off to-dos, habits and your mood right from your home screen.</p>
+<button id="copy">Copy the code</button><p id="ok" style="text-align:center;font-weight:700;display:none">Copied ✓ Now go to Scriptable.</p>
+<ol><li>Open <b>Scriptable</b> → open your <b>Life Planner</b> script.</li><li>Select all, delete, paste. Tap <b>Done</b>.</li><li>Tap ▶ once (you stay signed in).</li><li>Long-press each widget → <b>Edit Widget</b> → set <b>Parameter</b>:</li></ol>
+<p><code>home:todos</code> all to-dos · <code>home:today</code> due today/overdue · <code>ucsd:todos</code> one tab<br><code>self:tracker</code> mood + habits · <code>self:habits</code> habits only · <code>self:mood</code> mood only · <code>week:schedule</code> today's schedule</p>
+<p><b>Tap a circle</b> to check it off. Scriptable opens for a second and saves it; swipe up to go home. iPhone refreshes widgets on its own, usually within a few minutes.</p></div>
+<div class="card"><pre id="code">// 🍓 Life Planner widget for Scriptable — v2 (by Claude)
+// Tap a to-do to check it off. Tap a habit to mark it done today. Tap a face to log your mood.
+// Widget parameter (long-press widget → Edit Widget → Parameter), e.g.
+//   home:todos   home:today   ucsd:todos   self:habits   self:mood   self:tracker   week:schedule   home:all
+// Beige "Desk" look (matches your Mac Desk): desk:hello  desk:next  desk:todos  desk:mood  desk:countdown  desk:study  desk:week
+const BASE="https://rarrslqckgkkpcvkxapy.supabase.co";
+const API="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhcnJzbHFja2dra3Bjdmt4YXB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTEzNTgsImV4cCI6MjExMTY2NzM1OH0.KKYlJagZfmRoo43aK-N8YZV1fDuegf_z1AnBr3OZ96w";
+const SITE="https://breegal.github.io/life-planner/";
+const STORE="life-planner-session-v1"; // same as before, so you stay signed in
+
+const META=[
+["home","Home","#ffe6ef","#2a1621","#ff7eb3","🍓"],["week","Weekly planner","#e4f2ff","#13202e","#7cc6ff","☁️"],
+["ucsd","UCSD","#fff6d9","#1b1a2e","#ffcd3c","🎓"],["med","Med school","#dff7ee","#10241e","#5fd3a7","🩺"],
+["opps","Jobs &amp; summer","#ffe7da","#2b1a14","#ff9d76","💼"],["gs","Girl Scouts","#e6f6dc","#15240f","#7fcf5f","🍀"],
+["cc","College Corps","#e3ecff","#141b30","#8fb0ff","💙"],["uni","Uni logistics","#f1ebff","#1d172b","#b49cff","📚"],
+["family","Family","#f6eadf","#24180f","#c98b62","🏡"],["social","Social","#fff5cf","#29230e","#ffd34d","🌻"],
+["self","Self-care","#efe6ff","#1a1430","#c3a6ff","🌙"],["money","Money","#e9f1dc","#18200f","#9cc46b","💸"],
+["wish","Wishlist","#ffe9ef","#2a141c","#ff94b4","🎀"],["hbh","HBH club","#ffe9e4","#2a1512","#ff7a6b","❤️"],
+["personal","Personal","#f9e3e6","#26090f","#c2364d","🍒"],
+["desk","Desk","#f7efe3","#2a1621","#d4a27c","🤎"]
+];
+const FACES=["😣","😔","😐","🙂","🥰"],FACE_NAMES=["Awful","Low","Okay","Good","Great"];
+const MOOD_COLORS=["#ff7a9a","#ffb38a","#ffd34d","#9be08a","#5fd3a7"];
+
+// ---------- settings from the widget parameter ----------
+const param=(args.widgetParameter||"home:todos").trim();
+let [tab,mode]=param.split(":");tab=tab||"home";mode=mode||"todos";
+if(tab==="self"&amp;&amp;mode==="todos")mode="tracker";
+const theme=META.find(m=&gt;m[0]===tab)||META[0];
+if(tab==="desk"){tab="home";if(mode==="week")mode="schedule"}
+const dark=Device.isUsingDarkAppearance();
+const family=config.widgetFamily||"large";
+const small=family==="small",large=family==="large";
+const ink=new Color(dark?"#f8eef6":"#3a2340"),muted=new Color(dark?"#c4b2c9":"#7d6382"),accent=new Color(theme[4]);
+
+// ---------- Supabase ----------
+async function call(path,token,{method="GET",body=null,prefer=null}={}){
+  const r=new Request(BASE+path);r.timeoutInterval=15;r.method=method;
+  r.headers={apikey:API,Authorization:"Bearer "+(token||API),"Content-Type":"application/json"};
+  if(prefer)r.headers.Prefer=prefer;
+  if(body)r.body=JSON.stringify(body);
+  const raw=await r.loadString();const code=r.response.statusCode;
+  let data=null;try{data=raw?JSON.parse(raw):null}catch(e){}
+  if(code&gt;=400)throw new Error((data&amp;&amp;(data.message||data.error_description))||"Request failed ("+code+")");
+  return data;
+}
+const save=s=&gt;{Keychain.set(STORE,JSON.stringify(s));return s};
+async function session(){
+  if(Keychain.contains(STORE)){
+    const s=JSON.parse(Keychain.get(STORE));
+    if(s.expires_at&gt;Date.now()/1000+120)return s;
+    try{return save(await call("/auth/v1/token?grant_type=refresh_token",null,{method:"POST",body:{refresh_token:s.refresh_token}}))}
+    catch(e){if(config.runsInWidget)throw e}
+  }
+  if(config.runsInWidget)throw new Error("Open Scriptable and run this script once to sign in");
+  const a=new Alert();a.title="🍓 Life Planner";a.message="Sign in with your planner account. Your password isn't stored, only a login token in your iPhone Keychain.";
+  a.addTextField("Email");a.addSecureTextField("Password");a.addAction("Sign in");a.addCancelAction("Cancel");
+  if(await a.presentAlert()&lt;0)throw new Error("Sign-in cancelled");
+  return save(await call("/auth/v1/token?grant_type=password",null,{method:"POST",body:{email:a.textFieldValue(0),password:a.textFieldValue(1)}}));
+}
+const localDate=(d=new Date())=&gt;d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+
+// ---------- tap actions (run when you tap something on the widget) ----------
+async function saveTab(token,key,data){
+  const now=new Date().toISOString();
+  await call("/rest/v1/tabs?key=eq."+encodeURIComponent(key),token,{method:"PATCH",body:{data,updated_at:now},prefer:"return=minimal"});
+  const share=JSON.parse(JSON.stringify(data));
+  (share.sections||[]).forEach(s=&gt;{if(s.type==="wish")s.items=(s.items||[]).filter(x=&gt;!x.private)});
+  await call("/rest/v1/tab_share",token,{method:"POST",body:{key,data:share,updated_at:now},prefer:"resolution=merge-duplicates,return=minimal"});
+}
+async function runAction(q){
+  const s=await session();
+  const rows=await call("/rest/v1/tabs?select=key,data&amp;key=eq."+encodeURIComponent(q.tab),s.access_token);
+  if(!rows||!rows.length)throw new Error("Couldn't find that page");
+  const data=rows[0].data,today=localDate();let msg="";
+  if(q.do==="todo"){
+    for(const sec of data.sections||[])for(const it of (sec.type==="todos"?sec.items||[]:[]))
+      if((it.id&amp;&amp;it.id===q.id)||(!it.id&amp;&amp;it.t===q.id)){it.done=!it.done;msg=(it.done?"✓ Checked off: ":"↺ Back on your list: ")+it.t}
+  }else if(q.do==="habit"){
+    const sec=(data.sections||[]).find(x=&gt;x.type==="habits");
+    if(sec){sec.log=sec.log||{};const l=sec.log[today]||[];const h=(sec.habits||[]).find(x=&gt;x.id===q.id);
+      sec.log[today]=l.includes(q.id)?l.filter(x=&gt;x!==q.id):[...l,q.id];msg=(sec.log[today].includes(q.id)?"✓ ":"↺ ")+(h?h.n:"Habit")}
+  }else if(q.do==="study"){
+    const sec=(data.sections||[]).find(x=&gt;x.type==="study");
+    if(sec){sec.log=sec.log||[];sec.log.push({id:Date.now().toString(36),at:new Date().toISOString(),min:Number(q.v),c:""});
+      const n=sec.log.filter(x=&gt;localDate(new Date(x.at))===today).length;msg="📚 "+q.v+"-minute session counted! That's "+n+" today."}
+  }else if(q.do==="mood"){
+    const sec=(data.sections||[]).find(x=&gt;x.type==="mood2");
+    if(sec){sec.days=sec.days||{};const d=sec.days[today]=sec.days[today]||{};d.m=Number(q.v);msg="Mood logged: "+FACES[d.m-1]+" "+FACE_NAMES[d.m-1]}
+  }
+  if(!msg)throw new Error("That item wasn't found (maybe it was deleted on the website)");
+  await saveTab(s.access_token,q.tab,data);
+  return msg;
+}
+const tapURL=p=&gt;URLScheme.forRunningScript()+"?"+Object.entries(p).map(([k,v])=&gt;k+"="+encodeURIComponent(v)).join("&amp;");
+
+// ---------- drawing helpers ----------
+function text(stack,str,size=12,color=ink,bold=false,lines=1){
+  const t=stack.addText(String(str));t.font=bold?Font.boldRoundedSystemFont(size):Font.systemFont(size);
+  t.textColor=color;t.lineLimit=lines;t.minimumScaleFactor=.7;return t;
+}
+function panel(w){const p=w.addStack();p.layoutVertically();p.setPadding(10,10,10,10);p.cornerRadius=14;p.backgroundColor=new Color(dark?"#241a2c":"#ffffff",.9);return p}
+function gingham(t){
+  const ctx=new DrawContext();ctx.size=new Size(360,360);ctx.opaque=true;ctx.respectScreenScale=false;
+  ctx.setFillColor(new Color(dark?t[3]:t[2]));ctx.fillRect(new Rect(0,0,360,360));
+  ctx.setFillColor(new Color(t[4],dark?.08:.13));
+  for(let i=0;i&lt;360;i+=36){ctx.fillRect(new Rect(i,0,18,360));ctx.fillRect(new Rect(0,i,360,18))}
+  return ctx.getImage();
+}
+function dateLabel(v){
+  if(!v)return "";const d=new Date(String(v).length===10?v+"T00:00:00":v);if(isNaN(d))return "";
+  const t=new Date();const tm=new Date();tm.setDate(t.getDate()+1);
+  if(localDate(d)===localDate(t))return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  if(localDate(d)===localDate(tm))return "Tmrw";
+  return d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+}
+function dotRow(stack,on,color,size){const d=stack.addStack();d.size=new Size(size,size);d.cornerRadius=size/2;
+  if(on)d.backgroundColor=new Color(color);else{d.borderColor=new Color(color);d.borderWidth=2}return d}
+
+// ---------- the widget ----------
+async function build(){
+  const w=new ListWidget();w.setPadding(12,12,12,12);w.url=SITE+"#"+tab;w.backgroundImage=gingham(theme);
+  w.refreshAfterDate=new Date(Date.now()+10*60000);
+  const s=await session();
+  const rows=await call("/rest/v1/tabs?select=key,data",s.access_token);
+  const byKey=Object.fromEntries(rows.map(r=&gt;[r.key,r.data]));
+  const today=localDate();
+  const titles={hello:" ",next:"🍓 Do this next",countdown:"⏳ Countdown",todos:theme[0]==="desk"?"📝 To-dos":undefined,study:"📚 Study",tracker:"🌙 Today",habits:"🌙 Habits",mood:"🌙 Mood",schedule:"☁️ Schedule",completed:theme[5]+" Done",today:theme[5]+" Today"};
+  const head=w.addStack();head.centerAlignContent();
+  text(head,titles[mode]||(tab==="home"&amp;&amp;theme[0]!=="desk"?"🍓 To-do list":theme[5]+" "+theme[1]),small?15:18,ink,true);
+  head.addSpacer();
+  if(!small&amp;&amp;mode!=="hello")text(head,new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}),11,muted);
+  w.addSpacer(8);const list=panel(w);
+
+  const selfTab=byKey.self||{sections:[]};
+  const habitsSec=(selfTab.sections||[]).find(x=&gt;x.type==="habits");
+  const moodSec=(selfTab.sections||[]).find(x=&gt;x.type==="mood2");
+
+  function drawMood(max){
+    const day=((moodSec&amp;&amp;moodSec.days)||{})[today]||{};
+    text(list,day.m?"Today: "+FACES[day.m-1]+" "+FACE_NAMES[day.m-1]:"How are you today?",12,ink,true);list.addSpacer(6);
+    const r=list.addStack();r.centerAlignContent();
+    FACES.forEach((f,i)=&gt;{const b=r.addStack();b.setPadding(3,4,3,4);b.cornerRadius=10;
+      if(day.m===i+1)b.backgroundColor=new Color(MOOD_COLORS[i],.6);
+      const t=b.addText(f);t.font=Font.systemFont(small?16:22);b.url=tapURL({do:"mood",tab:"self",v:i+1});r.addSpacer(small?2:6)});
+    if(max&gt;1){list.addSpacer(8);const dots=list.addStack();dots.centerAlignContent();text(dots,"Week ",10,muted);
+      for(let i=6;i&gt;=0;i--){const d=new Date();d.setDate(d.getDate()-i);const e=((moodSec&amp;&amp;moodSec.days)||{})[localDate(d)];
+        dotRow(dots,!!(e&amp;&amp;e.m),e&amp;&amp;e.m?MOOD_COLORS[e.m-1]:"#c9b8cf",10);dots.addSpacer(4)}}
+  }
+  function drawHabits(max){
+    if(!habitsSec||!(habitsSec.habits||[]).length){text(list,"No habits yet. Add some in Self-care.",12,muted,false,2);return}
+    const log=habitsSec.log||{},doneToday=log[today]||[],H=habitsSec.habits;
+    text(list,doneToday.filter(id=&gt;H.some(h=&gt;h.id===id)).length+" of "+H.length+" done today",11,muted);list.addSpacer(6);
+    for(const h of H.slice(0,max)){
+      const row=list.addStack();row.centerAlignContent();row.url=tapURL({do:"habit",tab:"self",id:h.id});
+      dotRow(row,doneToday.includes(h.id),h.c||theme[4],small?14:16);row.addSpacer(7);
+      text(row,h.n,small?11:12,doneToday.includes(h.id)?muted:ink,!doneToday.includes(h.id));
+      if(!small){row.addSpacer();for(let i=6;i&gt;=1;i--){const d=new Date();d.setDate(d.getDate()-i);dotRow(row,(log[localDate(d)]||[]).includes(h.id),h.c||theme[4],7);row.addSpacer(3)}}
+      list.addSpacer(small?4:6);
+    }
+  }
+
+  if(mode==="study"){
+    const sec=((byKey.ucsd||{}).sections||[]).find(x=&gt;x.type==="study");
+    if(!sec)text(list,"Add Study sessions on UCSD now first.",12,muted,false,2);
+    else{const L=sec.log||[],td=L.filter(x=&gt;localDate(new Date(x.at))===today);
+      const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const wk=L.filter(x=&gt;new Date(x.at)&gt;=mon);
+      const mins=a=&gt;a.reduce((n,x)=&gt;n+x.min,0),hm=m=&gt;m&gt;=60?Math.floor(m/60)+"h"+(m%60?" "+m%60+"m":""):m+"m";
+      const top=list.addStack();top.centerAlignContent();
+      const a=top.addStack();a.layoutVertically();text(a,String(td.length),small?26:30,ink,true);text(a,"today · "+hm(mins(td)),10,muted);
+      top.addSpacer();const b=top.addStack();b.layoutVertically();text(b,String(wk.length),small?18:22,ink,true);text(b,"this week",10,muted);
+      list.addSpacer(8);const r=list.addStack();
+      [[25,"🍅"],[50,"📚"],[90,"🔥"]].forEach(([m,e],i)=&gt;{const c=r.addStack();c.layoutVertically();c.centerAlignContent();c.setPadding(5,small?4:10,5,small?4:10);c.cornerRadius=12;c.backgroundColor=new Color(theme[4],.25);
+        c.url=tapURL({do:"study",tab:"ucsd",v:m});text(c,e+" "+m,small?11:13,ink,true);if(i&lt;2)r.addSpacer(small?4:8)});
+      if(large){list.addSpacer(10);const dots=list.addStack();dots.centerAlignContent();text(dots,"Week ",10,muted);
+        for(let i=0;i&lt;7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const n=L.filter(x=&gt;localDate(new Date(x.at))===localDate(d)).length;dotRow(dots,n&gt;0,theme[4],10);if(n&gt;1)text(dots," "+n,9,muted);dots.addSpacer(5)}}
+    }
+  }
+  else if(mode==="hello"){
+    const hr=new Date().getHours(),greet=hr&lt;12?"Good morning":hr&lt;18?"Good afternoon":"Good evening";
+    let prof=null;try{const uid=(s.user&amp;&amp;s.user.id)||"";const r=await call("/rest/v1/profiles?select=name,avatar&amp;id=eq."+uid,s.access_token);prof=r&amp;&amp;r[0]}catch(e){}
+    const name=(prof&amp;&amp;prof.name)||"Brenda";const row=list.addStack();row.centerAlignContent();
+    const av=prof&amp;&amp;prof.avatar&amp;&amp;/^data:image\//.test(prof.avatar)?prof.avatar:"";
+    if(av){try{const im=Image.fromData(Data.fromBase64String(av.split(",")[1]));const iv=row.addImage(im);const z=small?40:52;iv.imageSize=new Size(z,z);iv.cornerRadius=z/2;row.addSpacer(10)}catch(e){}}
+    const col=row.addStack();col.layoutVertically();
+    text(col,greet+",",small?14:17,ink,true);text(col,name+" ♡",small?16:20,ink,true);col.addSpacer(2);
+    text(col,new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}),small?10:12,muted);
+    const nxt=new Date();nxt.setMinutes(0,5,0);nxt.setHours(hr&lt;12?12:hr&lt;18?18:24);w.refreshAfterDate=new Date(Math.min(nxt.getTime(),Date.now()+15*60000));
+  }
+  else if(mode==="next"||mode==="countdown"){
+    if(mode==="countdown"){
+      const now=new Date(),items=Object.values(byKey).flatMap(d=&gt;(d.sections||[]).filter(x=&gt;x.type==="countdown").flatMap(x=&gt;x.items||[]))
+        .filter(i=&gt;new Date(i.at)&gt;=new Date(now.toDateString())).sort((a,b)=&gt;new Date(a.at)-new Date(b.at)).slice(0,small?2:3);
+      if(!items.length)text(list,"Nothing coming up ♡",12,muted);
+      const r=list.addStack();
+      items.forEach((i,ix)=&gt;{const c=r.addStack();c.layoutVertically();c.centerAlignContent();c.setPadding(6,small?4:8,6,small?4:8);c.cornerRadius=12;c.backgroundColor=new Color(theme[4],.22);
+        const days=Math.max(0,Math.round((new Date(String(i.at).slice(0,10)+"T00:00")-new Date(now.toDateString()))/864e5));
+        text(c,String(days),small?20:26,ink,true);text(c,days===1?"day":"days",9,muted);text(c,i.t,small?9:11,ink,true);if(ix&lt;items.length-1)r.addSpacer(small?4:8)});
+    }else{
+      let tasks=[];for(const [key,d] of Object.entries(byKey)){const m=META.find(x=&gt;x[0]===key);if(!m)continue;
+        for(const sec of d.sections||[])if(sec.type==="todos")for(const t of sec.items||[])if(!t.done&amp;&amp;t.when)tasks.push({...t,key,m})}
+      tasks.sort((a,b)=&gt;Date.parse(a.when)-Date.parse(b.when));const t=tasks[0];
+      if(!t)text(list,"All caught up! ♡",13,muted);
+      else{text(list,t.t,small?13:15,ink,true,small?4:3);list.addSpacer(4);text(list,(String(t.when).slice(0,10)&lt;today?"overdue · ":"")+dateLabel(t.when)+" · "+t.m[1],10,muted);list.addSpacer(8);
+        const b=list.addStack();b.setPadding(5,12,5,12);b.cornerRadius=12;b.borderColor=ink;b.borderWidth=1.5;b.url=tapURL({do:"todo",tab:t.key,id:t.id||t.t});text(b,"✓ Done",12,ink,true)}
+    }
+  }
+  else if(mode==="mood"){drawMood(large?2:1)}
+  else if(mode==="habits"){drawHabits(small?4:large?10:4)}
+  else if(mode==="tracker"){
+    if(small){drawHabits(4)}else{drawMood(large?2:1);list.addSpacer(10);drawHabits(large?8:2)}
+  }
+  else if(mode==="schedule"){
+    const blocks=Object.values(byKey).flatMap(d=&gt;(d.sections||[]).filter(x=&gt;x.type==="weekgrid"||x.type==="workcal").flatMap(x=&gt;x.blocks||[]))
+      .filter(b=&gt;b.d===today).sort((a,b)=&gt;String(a.s).localeCompare(String(b.s)));
+    if(!blocks.length)text(list,"Nothing scheduled today ♡",12,muted);
+    for(const b of blocks.slice(0,small?3:large?8:3)){const row=list.addStack();const st=row.addStack();st.size=new Size(4,26);st.cornerRadius=2;st.backgroundColor=accent;row.addSpacer(7);
+      const d=row.addStack();d.layoutVertically();text(d,(b.s||"")+"–"+(b.e||""),10,muted);text(d,b.t||"Event",12,ink,true);list.addSpacer(6)}
+  }
+  else{
+    let tasks=[];
+    for(const [key,d] of Object.entries(byKey)){
+      if(tab!=="home"&amp;&amp;key!==tab)continue;const m=META.find(x=&gt;x[0]===key);if(!m)continue;
+      for(const sec of d.sections||[])if(sec.type==="todos")for(const t of sec.items||[])tasks.push({...t,key,m});
+    }
+    if(mode==="completed")tasks=tasks.filter(t=&gt;t.done);
+    else if(mode==="today")tasks=tasks.filter(t=&gt;!t.done&amp;&amp;String(t.when||"").slice(0,10)&lt;=today&amp;&amp;t.when);
+    else if(mode!=="all")tasks=tasks.filter(t=&gt;!t.done);
+    tasks.sort((a,b)=&gt;(a.done-b.done)||((Date.parse(a.when)||Infinity)-(Date.parse(b.when)||Infinity)));
+    const limit=small?4:large?10:4;
+    if(!tasks.length)text(list,mode==="completed"?"Nothing checked off yet":"All caught up! ♡",12,muted);
+    for(const t of tasks.slice(0,limit)){
+      const row=list.addStack();row.centerAlignContent();
+      row.url=tapURL({do:"todo",tab:t.key,id:t.id||t.t});
+      dotRow(row,t.done,t.m[4],small?13:15);row.addSpacer(7);
+      text(row,t.t||"Untitled",small?11:12,t.done?muted:ink,false,large?2:1);row.addSpacer();
+      if(!small&amp;&amp;t.when){const overdue=String(t.when).slice(0,10)&lt;today&amp;&amp;!t.done;text(row,overdue?"overdue":dateLabel(t.when),10,overdue?new Color("#e57385"):muted)}
+      list.addSpacer(small?4:6);
+    }
+    if(tasks.length&gt;limit)text(list,"+"+(tasks.length-limit)+" more",10,muted);
+  }
+  w.addSpacer();
+  return w;
+}
+
+// ---------- run ----------
+const q=args.queryParameters||{};
+if(q.do){
+  // You tapped something on the widget
+  try{const msg=await runAction(q);const n=new Notification();n.title="🍓 Life Planner";n.body=msg+"\nSwipe up to go back. The widget updates in a few minutes.";await n.schedule()}
+  catch(e){const a=new Alert();a.title="Couldn't save";a.message=String(e.message);a.addAction("OK");await a.present()}
+  Script.complete();
+}else{
+  let w;
+  try{w=await build()}
+  catch(e){w=new ListWidget();w.setPadding(14,14,14,14);w.backgroundImage=gingham(theme);
+    text(w,"🍓 Life Planner",16,ink,true);w.addSpacer(6);text(w,String(e.message),11,muted,false,4);w.url=URLScheme.forRunningScript()}
+  if(config.runsInWidget)Script.setWidget(w);
+  else if(small)await w.presentSmall();else if(family==="medium")await w.presentMedium();else await w.presentLarge();
+  Script.complete();
+}
+</pre></div>
+<script>document.getElementById('copy').onclick=async()=>{const t=document.getElementById('code').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}document.getElementById('ok').style.display='block'}</script></body></html>

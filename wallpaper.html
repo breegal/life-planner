@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cute wallpaper maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>body{font-family:Nunito,system-ui;background:#fff5f9;color:#3a2340;margin:0;padding:18px}
+.card{max-width:980px;margin:0 auto 14px;background:#fff;border:2.5px solid #f4cfe0;border-radius:22px;padding:16px}
+h1{font:700 24px Fredoka;margin:0 0 6px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:700 14px Nunito;border:2px solid #f4cfe0;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:#3a2340}
+button[aria-pressed=true]{background:#ff7eb3;border-color:#3a2340}
+input{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid #f4cfe0;min-width:260px}
+img{width:100%;border-radius:14px;border:2px solid #f4cfe0;display:block}
+ol{margin:6px 0;padding-left:20px}</style></head><body>
+<div class="card"><h1>🎀 Cute wallpaper maker</h1>
+<p style="margin:0">Pick a style, then follow the 2 steps under the picture.</p>
+<div class="row" id="styles" role="group" aria-label="Style"></div>
+<div class="row"><label for="q" style="align-self:center;font-weight:700">Words (optional):</label><input id="q" value="one thing at a time ♡"></div>
+<div class="row"><button id="shuffle">🎲 New sticker layout</button><button id="dl">⬇ Download</button></div></div>
+<div class="card"><img id="out" alt="Your wallpaper preview">
+<ol><li><b>Right-click the picture</b> → <b>Use Image as Desktop Picture</b> (in Safari), or Download it and open System Settings → Wallpaper → Add Photo.</li>
+<li>Leave the left side free: that's where your Desk window goes.</li></ol></div>
+<script>
+const STY={pink:{n:'Strawberry gingham',bg:'#ffe6ef',st:'rgba(255,126,179,.16)',ink:'#c2366e',s:['strawberry','heart','bow','star']},
+lav:{n:'Lavender dreams',bg:'#efe6ff',st:'rgba(160,131,255,.16)',ink:'#6b4fc9',s:['moon','star','cloud','heart']},
+mint:{n:'Mint garden',bg:'#e3f7ee',st:'rgba(63,191,145,.15)',ink:'#2f8a69',s:['flower','clover','heart','butterfly']},
+sky:{n:'Cloudy sky',bg:'#e6f3ff',st:'rgba(124,198,255,.18)',ink:'#3b7fc0',s:['cloud','star','heart','rainbow']},
+night:{n:'Cozy night',bg:'#221a2b',st:'rgba(255,143,191,.07)',ink:'#ffb3d1',s:['moon','star','sparkle','heart']}};
+let cur='pink',seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const sb=document.getElementById('styles');Object.entries(STY).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v.n;b.dataset.k=k;b.onclick=()=>{cur=k;draw()};sb.appendChild(b)});
+function heart(c,x,y,s,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);c.fill()}
+function star(c,x,y,s,col){c.fillStyle=col;c.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.22:s*.5,a=Math.PI/5*i-Math.PI/2;c.lineTo(x+r*Math.cos(a),y+s*.5+r*Math.sin(a))}c.closePath();c.fill()}
+function sparkle(c,x,y,s,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x,y+s*.5,x+s*.5,y+s*.5);c.quadraticCurveTo(x,y+s*.5,x,y+s);c.quadraticCurveTo(x,y+s*.5,x-s*.5,y+s*.5);c.quadraticCurveTo(x,y+s*.5,x,y);c.fill()}
+function cloud(c,x,y,s,col){c.fillStyle=col;[[0,.55,.28],[-.28,.62,.2],[.28,.62,.2],[0,.7,.22]].forEach(([dx,dy,r])=>{c.beginPath();c.arc(x+dx*s,y+dy*s,r*s,0,7);c.fill()});c.fillRect(x-.45*s,y+.62*s,.9*s,.2*s)}
+function moon(c,x,y,s,col,bg){c.fillStyle=col;c.beginPath();c.arc(x,y+s*.5,s*.42,0,7);c.fill();c.fillStyle=bg;c.beginPath();c.arc(x+s*.18,y+s*.4,s*.36,0,7);c.fill()}
+function strawberry(c,x,y,s){c.fillStyle='#ff5c8a';c.beginPath();c.moveTo(x-s*.38,y+s*.3);c.quadraticCurveTo(x-s*.4,y+s*.8,x,y+s);c.quadraticCurveTo(x+s*.4,y+s*.8,x+s*.38,y+s*.3);c.quadraticCurveTo(x,y+s*.15,x-s*.38,y+s*.3);c.fill();c.fillStyle='#fff3a8';for(let i=0;i<6;i++){c.beginPath();c.ellipse(x+(i%3-1)*s*.18,y+s*(.45+Math.floor(i/3)*.2),s*.03,s*.05,0,0,7);c.fill()}c.fillStyle='#5fc46a';[-1,0,1].forEach(d=>{c.beginPath();c.ellipse(x+d*s*.14,y+s*.25,s*.12,s*.06,d*.6,0,7);c.fill()})}
+function bow(c,x,y,s,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y+s*.5);c.lineTo(x-s*.5,y+s*.2);c.lineTo(x-s*.5,y+s*.8);c.closePath();c.fill();c.beginPath();c.moveTo(x,y+s*.5);c.lineTo(x+s*.5,y+s*.2);c.lineTo(x+s*.5,y+s*.8);c.closePath();c.fill();c.beginPath();c.arc(x,y+s*.5,s*.11,0,7);c.fill()}
+function flower(c,x,y,s,col){c.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5;c.beginPath();c.arc(x+Math.cos(a)*s*.22,y+s*.5+Math.sin(a)*s*.22,s*.17,0,7);c.fill()}c.fillStyle='#ffd34d';c.beginPath();c.arc(x,y+s*.5,s*.12,0,7);c.fill()}
+function clover(c,x,y,s,col){[[-1,0],[1,0],[0,-1]].forEach(([dx,dy])=>{c.fillStyle=col;c.beginPath();c.arc(x+dx*s*.17,y+s*.45+dy*s*.17,s*.2,0,7);c.fill()})}
+function butterfly(c,x,y,s,col){c.fillStyle=col;[-1,1].forEach(d=>{c.beginPath();c.ellipse(x+d*s*.22,y+s*.38,s*.2,s*.16,d*.4,0,7);c.fill();c.beginPath();c.ellipse(x+d*s*.18,y+s*.66,s*.14,s*.12,-d*.4,0,7);c.fill()});c.fillRect(x-s*.03,y+s*.3,s*.06,s*.45)}
+function rainbow(c,x,y,s){['#ff7a9a','#ffd34d','#7fd8a6','#7cc6ff'].forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=s*.08;c.beginPath();c.arc(x,y+s*.8,s*(.45-i*.09),Math.PI,0);c.stroke()})}
+const DRAW={heart,star,sparkle,cloud,moon,strawberry,bow,flower,clover,butterfly,rainbow};
+function draw(){[...sb.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
+  const S=STY[cur],W=Math.max(2560,Math.round(screen.width*(devicePixelRatio||2))),H=Math.round(W*(screen.height/screen.width||.625));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  c.fillStyle=S.bg;c.fillRect(0,0,W,H);const g=Math.round(W/36);c.fillStyle=S.st;for(let i=0;i<W;i+=g*2)c.fillRect(i,0,g,H);for(let j=0;j<H;j+=g*2)c.fillRect(0,j,W,g);
+  const sv=seed;const cols=[S.ink,'#ff9fc3','#c3a6ff','#7fd8a6','#ffd34d','#7cc6ff'];
+  for(let i=0;i<46;i++){const x=W*(.34+rnd()*.64),y=H*(.04+rnd()*.88),s=W*(.018+rnd()*.03),k=S.s[Math.floor(rnd()*S.s.length)];c.globalAlpha=.55+rnd()*.4;DRAW[k](c,x,y,s,cols[Math.floor(rnd()*cols.length)],S.bg)}
+  for(let i=0;i<10;i++){const x=W*(.02+rnd()*.3),y=H*(.04+rnd()*.9),s=W*.012;c.globalAlpha=.35;DRAW[S.s[i%S.s.length]](c,x,y,s,S.ink,S.bg)}
+  c.globalAlpha=1;seed=sv;
+  const q=document.getElementById('q').value.trim();if(q){c.font=`700 ${Math.round(W*.034)}px Fredoka, sans-serif`;c.textAlign='center';c.lineWidth=W*.012;c.strokeStyle=cur==='night'?'#2e2236':'#fff';c.fillStyle=S.ink;const X=W*.68,Y=H*.9;c.strokeText(q,X,Y);c.fillText(q,X,Y)}
+  document.getElementById('out').src=cv.toDataURL('image/png');}
+document.getElementById('shuffle').onclick=()=>{seed=Math.floor(Math.random()*1e6)+1;draw()};
+document.getElementById('q').oninput=()=>{clearTimeout(window._t);window._t=setTimeout(draw,300)};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=document.getElementById('out').src;a.download='cute-wallpaper-'+cur+'.png';a.click()};
+document.fonts.ready.then(draw);
+</script></body></html>
