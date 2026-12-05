@@ -844,6 +844,7 @@ render();boot();
 /* ===== Soft Life layer: new Home dashboard, Study Hub, vision board, goals, reading, Oura ===== */
 (function(){
 META.splice(1,0,{k:'study',n:'Study Hub',L:'#FAF5F0',D:'#1d1715',ac:'#B9706B',p:'dots',pc:'#B9706B',art:'cap'});
+const _ot=orderedTabs;orderedTabs=function(){const t=_ot(),i=t.findIndex(x=>x.k==='study');if(i>=0){const [x]=t.splice(i,1);t.splice(t.findIndex(y=>y.k==='home')+1,0,x)}return t};
 const PAL={home:'#C47F79',study:'#B9706B',week:'#7F9AB0',ucsd:'#B28B4F',med:'#7D8B6E',opps:'#C98F6A',gs:'#7D8B6E',cc:'#7F9AB0',uni:'#9C8AB4',family:'#B28B4F',social:'#C9A46C',self:'#9C8AB4',money:'#7D8B6E',wish:'#C47F79',hbh:'#C47F79',personal:'#A85F63',me:'#C47F79',admin:'#9C8AB4'};
 const PH={home:'peonies-vase',study:'steth-laptop',week:'notebook-bed',ucsd:'study-desk',med:'white-coat',opps:'wing',gs:'dried',cc:'la-jolla',uni:'book-roses',family:'candle',social:'palms',self:'pilates',money:'pampas',wish:'coral',hbh:'peonies',personal:'journal',me:'book-candle',admin:'pampas'};
 const IMG=f=>'img/'+f+'.jpg';
