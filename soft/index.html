@@ -301,6 +301,24 @@ body.navoff main{max-width:1600px}
 .flash.flip .fcf{transform:rotateY(180deg)}.flash.flip .fcb{transform:rotateY(360deg)}
 body.fmode main{max-width:1600px}
 @media(max-width:860px){.fm{grid-template-columns:minmax(0,1fr)}.fside{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:10px}.fside .fsec,.fside .fme,.fside .fbrand{display:none}.fch{flex:none;width:auto;white-space:nowrap}.fcls{grid-template-columns:minmax(0,1fr)}}
+/* Folio Medica pomodoro */
+.pmw{display:flex;flex-direction:column;gap:14px}
+.pmsub{margin:0;color:var(--mute);font-size:15px}
+.pmc{background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px rgba(58,41,38,.06);display:flex;flex-direction:column;gap:18px}
+.pmtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pmtop select{width:auto;min-width:150px;border-radius:999px;padding:0 18px}
+.pmseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:light-dark(#F1E7E9,rgba(255,255,255,.06))}
+.pmseg button{border:0;border-radius:0;background:transparent;font-weight:500;min-height:42px;padding:0 20px;border-right:1px solid var(--line)}
+.pmseg button:last-child{border-right:0}.pmseg button[aria-pressed=true]{background:light-dark(#EBC9CB,#5a3a3c);font-weight:700}
+.pmt{font:700 clamp(64px,9vw,112px)/1 'DM Sans',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:light-dark(#2E1A20,#f4e9e4)}
+.pmbar{height:12px;border-radius:12px;background:light-dark(#E6DADC,rgba(255,255,255,.1));overflow:hidden}.pmbar i{display:block;height:100%;background:linear-gradient(90deg,#D9575C,#C1393F);border-radius:12px;transition:width .25s linear}
+.pmrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pmgo{background:linear-gradient(180deg,#E0575C,#C7363C);color:#fff;border:0;min-width:120px;min-height:50px;font-size:18px;font-weight:500;box-shadow:0 8px 18px rgba(199,54,60,.35)}
+.pmrs{min-height:50px;min-width:110px;font-size:18px;font-weight:500;background:light-dark(#F1E7E9,rgba(255,255,255,.06))}
+.pmn{color:var(--mute);font-size:16px}
+.pmh{margin:6px 0 0;font:700 24px 'DM Sans',sans-serif}
+.pmp{min-height:44px;font-size:17px;font-weight:500;background:light-dark(#F1E7E9,rgba(255,255,255,.06));padding:0 20px}
+.pmp[aria-pressed=true]{background:linear-gradient(180deg,#E0575C,#C7363C);color:#fff;border:0;box-shadow:0 6px 14px rgba(199,54,60,.3)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>window.PLANNER_CONFIG={url:"https://rarrslqckgkkpcvkxapy.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhcnJzbHFja2dra3Bjdmt4YXB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTEzNTgsImV4cCI6MjExMTY2NzM1OH0.KKYlJagZfmRoo43aK-N8YZV1fDuegf_z1AnBr3OZ96w"};</script>
@@ -997,8 +1015,8 @@ function studyHub(){const g=G(),u=C.ucsd||{sections:[]},S=u.sections||[],cls=cla
   const addMiss=(c)=>OWN(`<form class="gform" data-gf="madd"><select id="m-c" aria-label="Class">${[...cls.map(x=>x.name),'Other'].map(n=>`<option ${n===c?'selected':''}>${esc(n)}</option>`).join('')}</select><input id="m-q" placeholder="What did you miss? e.g. SF4 shape" aria-label="Question or topic"><input id="m-f" placeholder="The fix, in one line" aria-label="The fix"><button class="go" type="submit">Add miss</button></form>`);
   const sheetsList=(c)=>{const L=(g.sheets||[]).map((x,i)=>({x,i})).filter(o=>!c||!o.x.cls||o.x.cls.toLowerCase().includes(c.toLowerCase().split(' ')[0]));return `<ul class="gl">${L.map(({x,i})=>{const u2=safeUrl(x.url);return `<li><span>${u2?`<a href="${u2}" target="_blank" rel="noopener">${esc(x.t)} ↗</a>`:esc(x.t)}<br><span style="font-size:12px;color:var(--mute)">${esc(x.cls||'')}</span></span><span style="display:flex;gap:6px;align-items:center;flex:none">${OWN(`<button class="sm" data-g="sst" data-i="${i}">${x.st==='done'?'✓ Done':x.st==='doing'?'In progress':'To do'}</button><button class="sm" data-g="sdel" data-i="${i}" aria-label="Remove">×</button>`)}</span></li>`}).join('')||'<li class="ro">No sheets yet.</li>'}</ul>${OWN(`<form class="gform" data-gf="sadd"><input id="s-t" placeholder="Name, e.g. Crib sheet 2" aria-label="Name"><input id="s-c" placeholder="Class" value="${esc(c||'')}" aria-label="Class" style="flex:0 1 110px"><input id="s-u" placeholder="Link (optional)" aria-label="Link"><button class="go" type="submit">Add</button></form>`)}`};
   if(SHT==='today'){title='Today';body=`${cds.length?`<section class="stats" style="grid-template-columns:repeat(${Math.min(4,cds.length)},minmax(0,1fr))">${cds.slice(0,4).map(x=>`<div class="stat"><p class="lbl">${esc(x.t)}</p><b>${dtxt(x.at)}</b><span>${fmtWhen(x.at)}${x.where?' · '+esc(x.where):''}</span></div>`).join('')}</section>`:''}
-   <div class="grid"><section class="card"><h2>Today's plan</h2>${(()=>{const B=dayBlocks().filter(b=>b.kind==='study'||b.kind==='exam');return B.length?`<ul class="gl">${B.map(b=>`<li style="justify-content:flex-start"><span style="font-size:12px;color:var(--deep);width:64px;flex:none">${t12(b.s)}</span><span>${esc(b.t)}</span></li>`).join('')}</ul>`:'<p class="ro">No study blocks today.</p>'})()}</section>${pick(['study']).map(([s,si])=>card('ucsd',s,si)).join('')}${pick(['tasker']).map(([s,si])=>card('ucsd',s,si)).join('')}</div>`}
-  else if(SHT==='pomo'){title='Pomodoro';body=`<div class="grid"><section class="card"><h2>Focus timer</h2>${R.pomodoro()}<p class="ro" style="text-align:center">Phone face down. When it rings, log it here →</p></section>${pick(['study']).map(([s,si])=>card('ucsd',s,si)).join('')}</div>`}
+   <div class="grid"><section class="card"><h2>Today's plan</h2>${(()=>{const B=dayBlocks().filter(b=>b.kind==='study'||b.kind==='exam');return B.length?`<ul class="gl">${B.map(b=>`<li style="justify-content:flex-start"><span style="font-size:12px;color:var(--deep);width:64px;flex:none">${t12(b.s)}</span><span>${esc(b.t)}</span></li>`).join('')}</ul>`:'<p class="ro">No study blocks today.</p>'})()}</section><section class="card" style="background:transparent;border:0;padding:0">${pomoBox()}</section>${pick(['study']).map(([s,si])=>card('ucsd',s,si)).join('')}${pick(['tasker']).map(([s,si])=>card('ucsd',s,si)).join('')}</div>`}
+  else if(SHT==='pomo'){title='Pomodoro';body=`<div class="grid"><section class="card wide" style="background:transparent;border:0;padding:0">${pomoBox()}</section>${pick(['study']).map(([s,si])=>card('ucsd',s,si)).join('')}</div>`}
   else if(SHT==='week'){title='Calendar';body=`<div class="grid">${card('home',{type:'autoweek',title:'This week',wide:true},0)}</div>`}
   else if(SHT.startsWith('c:')){const c=cls.find(x=>'c:'+x.si===SHT)||cls[0];if(c){const nm=c.name,cd=cds.find(x=>String(x.t).toUpperCase().includes(nm.toUpperCase().split(' ')[0])),gr=(g.grades||[]).find(x=>x.c===nm),mm=M.filter(o=>(o.x.ok||0)<2&&(o.x.cls||'')===nm);title=nm;
    body=`<div class="fcls"><div class="flist"><p class="lbl" style="margin-bottom:6px">To-dos · ${esc(c.s.title)}</p>${card('ucsd',c.s,c.si).replace(/^<section class="card[^"]*"><h2>[\s\S]*?<\/h2>/,'<div>').replace(/<\/section>$/,'</div>')}</div>
@@ -1017,6 +1035,28 @@ function studyHub(){const g=G(),u=C.ucsd||{sections:[]},S=u.sections||[],cls=cla
   else if(SHT==='sheets'){title='Crib sheets & worksheets';body=`<div class="grid"><section class="card">${sheetsList('')}</section>${pick(['folders']).map(([s,si])=>card('ucsd',s,si)).join('')}</div>`}
   else if(SHT==='grades'){title='Grades';const Gr=g.grades||cls.map(c=>({c:c.name}));body=`<div class="g3">${Gr.map((x,i)=>`<div class="card"><p class="lbl">${esc(x.c)}</p><p class="ser" style="font-size:44px;margin:6px 0">${esc(x.g||'—')}</p><div class="gbar"><i style="width:${Math.min(100,+x.pct||0)}%"></i></div><p class="ro" style="margin:6px 0 0">${x.pct?esc(x.pct)+'%':'Not entered yet'}${x.at?' · '+esc(x.at):''}</p>${OWN(`<form class="gform" data-gf="grade" data-i="${i}"><input id="gr-g-${i}" placeholder="A-" value="${esc(x.g||'')}" aria-label="${esc(x.c)} letter grade" style="flex:0 1 70px"><input id="gr-p-${i}" type="number" step="0.1" placeholder="%" value="${esc(x.pct||'')}" aria-label="${esc(x.c)} percent" style="flex:0 1 90px"><button class="sm" type="submit">Save</button></form>`)}</div>`).join('')}</div><p class="gq" style="text-align:center">Grades are information, not identity.</p><p class="ro" style="text-align:center">Say "update my grades from Canvas" and Claude fills these in.</p>`}
   return `<div class="fm">${side}<div class="fmain"><div class="fhead"><div><p class="lbl">Folio Medica</p><h1 class="ser" style="font-size:clamp(28px,3.5vw,40px);margin:2px 0 0;font-weight:500">${esc(title)}</h1></div><span style="font-size:13px;color:var(--mute)">${cds[0]?'Next: '+esc(cds[0].t)+' · '+dtxt(cds[0].at):''}</span></div>${body}</div></div>`}
+
+
+/* ---------- Folio Medica Pomodoro ---------- */
+const PM={pre:[50,10],mode:'focus',left:3000,run:false,end:0,cls:''};
+const pmDur=m=>m==='focus'?PM.pre[0]*60:m==='short'?PM.pre[1]*60:20*60;
+const pmFmt=x=>String(Math.floor(x/60)).padStart(2,'0')+' : '+String(x%60).padStart(2,'0');
+function pmToday(){const st=findSec('study');if(!st)return 0;const T=isoD(new Date());return (st.s.log||[]).filter(x=>isoD(new Date(x.at))===T).length}
+function pomoBox(){const cl=classes().map(c=>c.name);if(!PM.cls)PM.cls=cl[0]||'';const tot=pmDur(PM.mode),pct=Math.round((1-PM.left/tot)*100);
+  const seg=[['focus','Focus'],['short','Short break'],['long','Long break']];
+  return `<div class="pmw"><p class="pmsub">Focus ${PM.pre[0]} min → break ${PM.pre[1]} min · long break 20 min every 4 sessions · minutes count toward "Studied this week"</p>
+  <div class="pmc"><div class="pmtop"><div class="pmseg" role="group" aria-label="Timer mode">${seg.map(([v,l])=>`<button data-g="pmmode" data-v="${v}" aria-pressed="${PM.mode===v}">${l}</button>`).join('')}</div>
+  <select id="pmcls" aria-label="Class for this session">${[...cl,'Other'].map(n=>`<option ${n===PM.cls?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+  <div class="pmt" id="pmt">${pmFmt(PM.left)}</div><div class="pmbar"><i id="pmbar" style="width:${Math.max(1,pct)}%"></i></div>
+  <div class="pmrow"><span style="display:flex;gap:12px"><button class="pmgo" data-g="pmgo">${PM.run?'Pause':(PM.left<tot?'Resume':'Start')}</button><button class="pmrs" data-g="pmreset">Reset</button></span><span class="pmn">Session ${pmToday()+1} · ${esc(PM.cls)}</span></div></div>
+  <p class="pmh">Presets</p><div style="display:flex;gap:10px;flex-wrap:wrap">${[[25,5],[50,10],[90,15]].map(p=>`<button class="pmp" data-g="pmpre" data-v="${p[0]}/${p[1]}" aria-pressed="${PM.pre[0]===p[0]}">${p[0]} / ${p[1]}</button>`).join('')}</div></div>`}
+function pmFinish(){PM.run=false;chime();setTimeout(chime,600);setTimeout(chime,1200);
+  if(PM.mode==='focus'){const st=findSec('study');if(st&&isOwner){mutate(st.k,d=>{const s=d.sections[st.si];s.log=s.log||[];s.log.push({id:uid(),at:new Date().toISOString(),min:PM.pre[0],c:PM.cls})});addXp&&addXp(PM.pre[0]>=90?5:PM.pre[0]>=50?3:2)}
+    const n=pmToday();PM.mode=n%4===0?'long':'short';toast('Focus done ✓ Logged '+PM.pre[0]+' min · take your break')}
+  else{PM.mode='focus';toast('Break over. Back to it, Brenda.')}
+  PM.left=pmDur(PM.mode);try{if(Notification.permission==='granted')new Notification(PM.mode==='focus'?'Break over':'Focus session done',{body:PM.mode==='focus'?'Back to studying':'Take your break'})}catch(e){}render()}
+setInterval(()=>{if(!PM.run)return;PM.left=Math.max(0,Math.ceil((PM.end-Date.now())/1000));const t=$('pmt'),b=$('pmbar');if(t)t.textContent=pmFmt(PM.left);if(b)b.style.width=Math.max(1,Math.round((1-PM.left/pmDur(PM.mode))*100))+'%';document.title=PM.left?pmFmt(PM.left).replace(' : ',':')+' · '+(PM.mode==='focus'?'Focus':'Break'):document.title;if(PM.left<=0)pmFinish()},250);
+document.addEventListener('change',e=>{if(e.target.id==='pmcls'){PM.cls=e.target.value;render()}});
 
 /* ---------- render hook ---------- */
 const _render=render;
@@ -1045,6 +1085,10 @@ document.addEventListener('dragend',()=>{if(dragId){dragId='';render()}});
 document.addEventListener('change',e=>{const t=e.target.closest('input[data-g="vcap"]');if(!t||!isOwner)return;const i=+t.dataset.i,v=t.value;gm(d=>{if(!d.vision)d.vision=VIS0.map(([f2,c],j)=>({id:'v'+j,img:IMG(f2),cap:c}));if(d.vision[i])d.vision[i].cap=v})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.g,i=+b.dataset.i;
   if(a==='sht'){SHT=b.dataset.v;FC={i:0,flip:false};render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(a==='pmmode'){PM.mode=b.dataset.v;PM.run=false;PM.left=pmDur(PM.mode);render();return}
+  if(a==='pmpre'){PM.pre=b.dataset.v.split('/').map(Number);PM.run=false;PM.left=pmDur(PM.mode);render();return}
+  if(a==='pmgo'){if(PM.run){PM.run=false}else{PM.run=true;PM.end=Date.now()+PM.left*1000}render();return}
+  if(a==='pmreset'){PM.run=false;PM.left=pmDur(PM.mode);render();return}
   if(a==='fflip'){FC.flip=!FC.flip;render();return}
   if(a==='fnext'){FC.i++;FC.flip=false;render();return}
   if(!isOwner)return;
