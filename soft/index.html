@@ -340,6 +340,9 @@ body.fmode main{max-width:1600px}
 .askb{background:#EEF1E6!important;color:#3F4A33!important;border:1px solid #CBD3B8!important;box-shadow:none!important}
 .tab i{background:#A8B48F!important}.tab[aria-selected=true] i{background:#6F7E5C!important}
 .wid[data-wid=mot2] .mot img{height:200px}
+body:not(.showdone) .todo.done{display:none}
+.donetog{right:140px}
+@media(max-width:600px){.donetog{right:auto;left:14px;top:auto;bottom:14px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>window.PLANNER_CONFIG={url:"https://rarrslqckgkkpcvkxapy.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhcnJzbHFja2dra3Bjdmt4YXB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTEzNTgsImV4cCI6MjExMTY2NzM1OH0.KKYlJagZfmRoo43aK-N8YZV1fDuegf_z1AnBr3OZ96w"};</script>
@@ -997,7 +1000,7 @@ function W(){const g=G(),now=new Date(),H=now.getHours(),T=isoD(now),xp=(C.home&
   day:`<div class="card"><div class="gl"><li><p class="lbl">My day</p><span style="font-size:12px;color:var(--mute)">${now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</span></li></div>${ring()}</div>`,
   top3:`<div class="card" style="display:flex;flex-direction:column;gap:12px"><p class="lbl">Top 3</p>${top.length?top.map(o=>`<div class="todo" style="padding:6px 0">${isOwner?tickBtn(o):''}<div style="flex:1"><div>${esc(o.it.t)}</div><div style="font-size:12px;color:var(--mute)">${esc(o.tab.n)}${o.it.when?' · '+fmtWhen(o.it.when):''}</div></div></div>`).join(''):'<p class="ro">Nothing waiting. Enjoy it.</p>'}
    <div style="border-top:1px solid var(--line);padding-top:12px"><p class="lbl">Coming up</p><ul class="gl" style="margin-top:10px">${up.map(o=>`<li><span>${esc(o.it.t)}</span><span style="font-size:12px;color:var(--mute);flex:none;max-width:42%;text-align:right">${fmtWhen(o.it.when)}</span></li>`).join('')||'<li class="ro">Nothing dated yet</li>'}</ul></div></div>`,
-  oura:`<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="gl"><li><p class="lbl">Health · Oura</p>${ou&&ou.at?`<span class="tg">${esc(ou.at)}</span>`:''}</li></div>${ouraBody(ou)}<p class="gq" style="color:#56644A">${H>=20?'Lights out soon. Sleep is part of the study plan.':'Water, a walk, and one focused block.'}</p></div>`,
+  oura:`<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="gl"><li><p class="lbl">Health · Oura</p>${ou?`<span class="tg">${esc(ou.at||'')}</span>`:''}</li></div>${ou?`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mute)">${[['Sleep',ou.sleep],['Readiness',ou.readiness],['Activity',ou.activity],['Total sleep',ou.total],['Resting HR',ou.rhr],['HRV',ou.hrv]].filter(x=>x[1]!=null).map(x=>`<div>${x[0]}<b style="display:block;font:600 26px 'Cormorant Garamond',serif;color:var(--ink)">${esc(x[1])}</b></div>`).join('')}</div>`:`<p style="margin:0;color:var(--mute)">Your sleep, readiness and heart rate will show here once Oura is linked.</p><a class="askb" href="${claudeURL('Help me link my Oura Ring to my Soft Life planner (sleep, readiness, resting heart rate).')}" target="_blank" rel="noopener">✦ Ask Claude to link Oura</a>`}<p class="gq" style="color:#56644A">${H>=20?'Lights out soon. Sleep is part of the study plan.':'Water, a walk, and one focused block.'}</p></div>`,
   goals:`<div class="card"><p class="lbl" style="margin-bottom:14px">Top goals</p><div style="display:flex;flex-direction:column;gap:14px">${goals.map((x,i)=>`<div><div class="gl"><li><span>${esc(x.t)}</span><span style="display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mute);flex:none">${OWN(`<button class="sm" data-g="gp" data-i="${i}" data-v="-10" aria-label="Less progress on ${esc(x.t)}">−</button>`)}${x.p||0}%${OWN(`<button class="sm" data-g="gp" data-i="${i}" data-v="10" aria-label="More progress on ${esc(x.t)}">+</button><button class="sm" data-g="gdel" data-i="${i}" aria-label="Remove ${esc(x.t)}">×</button>`)}</span></li></div><div class="gbar" style="margin-top:6px"><i style="width:${x.p||0}%;background:${['#6F7E5C','#A8B48F','#B09A72','#8E9BA6','#9A8A72'][i%5]}"></i></div></div>`).join('')}</div>${OWN(`<form class="gform" data-gf="gadd"><input id="g-new" placeholder="New goal" aria-label="New goal"><button class="go" type="submit">Add goal</button></form>`)}<p class="gq" style="text-align:center;margin-top:14px">"Don't wish for it. Work for it."</p></div>`,
   habits:`<div class="card"><div class="gl"><li><p class="lbl">Habits today</p>${hab?`<span style="font-size:12px;color:var(--mute)">${esc((META.find(m=>m.k===hab.k)||{}).n||'')}</span>`:''}</li></div>${hab&&(hab.s.habits||[]).length?`<div class="habs" style="margin-top:12px">${hab.s.habits.map(h=>{const on=((hab.s.log||{})[T]||[]).includes(h.id);let n=0;const d=new Date();if(!on)d.setDate(d.getDate()-1);while(((hab.s.log||{})[isoD(d)]||[]).includes(h.id)){n++;d.setDate(d.getDate()-1)}
    return `<button class="hb" ${isOwner?`data-act="hab" data-k="${hab.k}" data-si="${hab.si}" data-v="${h.id}" data-d="${T}"`:'disabled'} aria-pressed="${on}"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#CBD3B844" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="${on?'#6F7E5C':'#B09A72'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${on?113:0} 113" transform="rotate(-90 22 22)"/></svg><span style="font-size:13px;line-height:1.25"><b>${esc(h.n)}</b><br><span style="color:var(--mute)">${on?'done ✓':n?n+'-day streak':'tap when done'}</span></span></button>`}).join('')}</div>`:'<p class="ro">Add habits on your Self-care tab and they show here.</p>'}</div>`,
@@ -1099,6 +1102,12 @@ const setNav=off=>{document.body.classList.toggle('navoff',off);navBtn.textConte
 navBtn.addEventListener('click',()=>setNav(!document.body.classList.contains('navoff')));document.body.appendChild(navBtn);
 let off0=false;try{off0=!!localStorage.getItem('soft-navoff')}catch(e){}setNav(off0);
 
+
+/* ---------- hide completed to-dos (toggle to peek) ---------- */
+const doneBtn=document.createElement('button');doneBtn.className='navtog donetog';doneBtn.type='button';
+const setDone=on=>{document.body.classList.toggle('showdone',on);doneBtn.textContent=on?'Hide completed':'Show completed';doneBtn.setAttribute('aria-pressed',String(on));try{localStorage.setItem('soft-showdone',on?'1':'')}catch(e){}};
+doneBtn.addEventListener('click',()=>setDone(!document.body.classList.contains('showdone')));document.body.appendChild(doneBtn);
+let sd0=false;try{sd0=!!localStorage.getItem('soft-showdone')}catch(e){}setDone(sd0);
 setInterval(()=>{const c=$('gclock');if(c)c.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})},15000);
 
 /* ---------- drag to rearrange Home ---------- */
@@ -1144,42 +1153,6 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form[data-gf]')
   if(a==='sadd'){const t=val('s-t');if(!t)return;gm(d=>{d.sheets=d.sheets||[];d.sheets.push({id:uid(),t,cls:val('s-c'),url:val('s-u'),st:'todo'})});cheer(f,2);return}
   if(a==='grade'){const i=+f.dataset.i;gm(d=>{d.grades=d.grades||classes().map(c=>({c:c.name}));Object.assign(d.grades[i],{g:val('gr-g-'+i),pct:val('gr-p-'+i),at:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})})});toast('Grade saved');return}
 });
-
-/* ===== Oura link: Connect button, auto-sync, 7-day trend ===== */
-function ouraBody(ou){
-  const has=ou&&(ou.sleep!=null||ou.readiness!=null||ou.rhr!=null);
-  const big=(l,v,sub)=>`<div>${l}<b style="display:block;font:600 26px 'Cormorant Garamond',serif;color:var(--ink)">${v==null?'—':esc(v)}</b>${sub?`<span style="font-size:11px">${sub}</span>`:''}</div>`;
-  const W=(ou&&ou.week)||[];
-  const bars=(key,lbl,col,max)=>{const v=W.map(d=>d[key]);if(!v.some(x=>x!=null))return '';const hi=max||Math.max(...v.filter(x=>x!=null));
-    return `<div style="font-size:11px;color:var(--mute)">${lbl}<div style="display:flex;gap:4px;align-items:flex-end;height:34px;margin-top:4px" role="img" aria-label="${lbl}, last 7 days: ${v.map(x=>x==null?'no data':x).join(', ')}">${W.map(d=>{const x=d[key];return `<i title="${esc(d.day)}: ${x==null?'no data':x}" style="flex:1;border-radius:4px 4px 2px 2px;background:${x==null?'var(--line)':col};height:${x==null?3:Math.max(4,Math.round(x/hi*34))}px"></i>`}).join('')}</div></div>`};
-  if(!isOwner&&!has)return `<p style="margin:0;color:var(--mute)">Sleep and readiness show here once Brenda links her Oura Ring.</p>`;
-  if(!has)return `<p style="margin:0;color:var(--mute)">${ou&&ou.linked?'Linked! Waiting for your ring to sync. Open the Oura app, then tap Sync.':'Show your sleep score, readiness and resting heart rate here every morning.'}</p>
-    ${ou&&ou.linked?`<button class="go" data-oura="sync">↻ Sync now</button>`:`<button class="go" data-oura="connect">💍 Connect Oura</button>`}`;
-  return `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mute)">
-    ${big('Sleep',ou.sleep,ou.total?esc(ou.total)+' asleep':'')}${big('Readiness',ou.readiness,'')}${big('Resting HR',ou.rhr,ou.hrv?'HRV '+esc(ou.hrv):'')}</div>
-    ${bars('sleep','Sleep · 7 days','#B9A5CF',100)}${bars('readiness','Readiness · 7 days','#AEBBA1',100)}${bars('rhr','Resting HR · 7 days','#E3A9A2')}
-    ${isOwner?`<div style="display:flex;gap:8px;align-items:center;font-size:11px;color:var(--mute)"><button class="del sm" style="position:static;width:auto;padding:2px 10px" data-oura="sync">↻ Sync</button>${ou.syncedAt?'updated '+new Date(ou.syncedAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''}<button class="del sm" style="position:static;width:auto;padding:2px 10px;margin-left:auto" data-oura="unlink">Unlink</button></div>`:''}`}
-let ouraBusy=false;
-async function ouraCall(path){const {data,error}=await sb.functions.invoke('oura/'+path,{method:'POST',body:{}});if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(_){}throw new Error(m)}return data}
-async function ouraSync(loud){if(ouraBusy||!sb||!isOwner)return;ouraBusy=true;
-  try{const r=await ouraCall('sync');
-    if(!r.linked){gm(d=>{d.oura={linked:false}});if(loud||r.relink)toast(r.relink?'Oura needs to be connected again':'Oura is not linked yet');return}
-    const fmt=r.day?new Date(r.day+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
-    gm(d=>{d.oura={linked:true,at:fmt,day:r.day,sleep:r.sleep,readiness:r.readiness,activity:r.activity,total:r.total,rhr:r.rhr,hrv:r.hrv,week:r.week,syncedAt:new Date().toISOString()}});
-    if(loud)toast('Oura synced 💍')}
-  catch(e){console.error(e);if(loud)toast('Oura: '+e.message)}
-  finally{ouraBusy=false}}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-oura]');if(!b||!isOwner)return;const a=b.dataset.oura;
-  if(a==='connect'){b.disabled=true;try{const r=await ouraCall('start');location.href=r.url}catch(err){toast('Oura: '+err.message);b.disabled=false}return}
-  if(a==='sync'){ouraSync(true);return}
-  if(a==='unlink'){if(!window.confirm('Unlink your Oura Ring from the planner?'))return;try{await ouraCall('unlink');gm(d=>{delete d.oura});toast('Oura unlinked')}catch(err){toast('Oura: '+err.message)}}});
-(function ouraBoot(){let n=0;const t=setInterval(()=>{n++;if(n>60){clearInterval(t);return}if(!sb||!PROFILE)return;clearInterval(t);if(!isOwner)return;
-  const q=new URLSearchParams(location.search).get('oura');
-  if(q){try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}
-    if(q==='linked'){toast('Oura connected! Pulling your data…');ouraSync(true);return}
-    toast(q==='expired'?'That Oura link timed out. Tap Connect Oura again.':'Oura linking was cancelled');return}
-  const o=G().oura;if(o&&o.linked&&(!o.syncedAt||Date.now()-new Date(o.syncedAt)>60*60*1000))ouraSync(false)},500);
-  setInterval(()=>{const o=G().oura;if(isOwner&&o&&o.linked&&document.visibilityState==='visible'&&Date.now()-new Date(o.syncedAt||0)>60*60*1000)ouraSync(false)},5*60*1000)})();
 })();
 
 }
