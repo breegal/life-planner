@@ -56,23 +56,21 @@ input{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7p
 .cds li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cds b{font:600 24px/1.1 var(--serif);color:var(--deep);white-space:nowrap;font-variant-numeric:lining-nums}
 /* to-dos */
 .todos ul{flex:1;min-height:0;overflow:hidden;margin-top:6px}
-.todos li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--line)}.todos li:last-child{border:0}
+.todos li{display:flex;gap:11px;padding:5px 0;border:0}
 .ck{flex:none;width:21px;height:21px;padding:0;border:1.5px solid var(--sage);border-radius:50%;margin-top:1px}.ck:hover{background:var(--sage)}
 .todos .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.32}
-.todos li.nx .t{font:600 20px/1.15 var(--serif);-webkit-line-clamp:3}
+.todos .t{-webkit-line-clamp:1}
 .od{color:#9A4B34;font-weight:700}
 .qa{display:flex;gap:7px;margin-top:8px}.qa input{flex:1}
 /* vision board */
-.board{padding:14px 16px}
-.ppl,.vis{display:flex;gap:12px;min-height:0;margin-top:12px}
-.ppl{flex:1.62}.vis{flex:1}
+.board{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px}
+.ppl{display:flex;gap:18px;flex:1;min-height:0}.vis{display:flex;gap:12px;flex:1;min-height:0;margin-top:12px}
 .ppl figure,.vis figure{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
-.ppl figure{background:#fff;padding:7px 7px 15px;box-shadow:0 2px 9px rgba(60,58,40,.17);transform:rotate(var(--r));border-radius:3px}
-.ppl figure::before{content:"";position:absolute;z-index:1;top:-7px;left:50%;width:66px;height:17px;margin-left:-33px;background:rgba(203,211,184,.86);transform:rotate(var(--q))}
 .ppl img,.vis img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%}
+.ppl img{border-radius:22px}
 .vis img{border-radius:13px;object-position:center}
 .vis figcaption{font:italic 600 14.5px/1.1 var(--serif);text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.del{display:none;position:absolute;top:4px;right:4px;z-index:3;padding:0;width:26px;height:26px}.edit .del{display:block}
+.del{display:none;position:absolute;top:auto;bottom:10px;right:14px;z-index:3;padding:0;width:26px;height:26px}.edit .del{display:block}
 /* week */
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex:1;min-height:0;margin-top:11px}
 .wk div{background:#F1F1E7;border-radius:12px;padding:7px 4px;text-align:center;min-width:0;overflow:hidden;font-size:11px}
@@ -117,11 +115,11 @@ const VIS0=[['white-coat','Dr. Galindo Felix'],['la-jolla','Stay by the ocean'],
 const FN=['Awful','Low','Okay','Good','Great'],MOUTH=['M15 29q6-7 12 0','M15 28q6-4 12 0','M15 27h12','M15 26q6 5 12 0','M14 25q7 10 14 0z'];
 /* where each box sits on a 1470 x 923 screen: x, y, width, height */
 const W0=1470,H0=923;
-const BOX={hero:['Greeting',18,18,988,282],moon:['Moon timer',1018,18,434,292],study:['Study sessions',1018,322,434,180],plant:['Plant photo',1018,514,434,391],todos:['To-dos',18,312,296,336],count:['Countdown',18,660,296,126],mood:['Mood',18,798,296,107],board:['Vision board',326,312,680,410],week:['This week',326,734,412,171],quote:['Quote',750,734,256,171],read:['Currently reading',326,734,412,171]};
-const HIDE0=['read'];
+const BOX={hero:['Greeting',24,24,964,300],moon:['Moon timer',1006,24,440,300],board:['My people',24,342,964,306],study:['Study sessions',1006,342,440,166],todos:['To-dos',24,666,600,233],count:['Countdown',642,666,346,233],vision:['Vision board',24,666,600,233],week:['This week',1006,526,440,180],mood:['Mood',1006,724,440,110],quote:['Quote',1006,526,440,180],read:['Currently reading',1006,526,440,180]};
+const HIDE0=['vision','week','mood','quote','read'];
 let D={},SEEN={},ME=null,EDIT=false,Z=1,drag=null,SLOT='',BUSY=0,TY='';
 const URLS={},PEND=new Set();let signT;
-const v2=()=>(D.desk||{}).v2||{},hidden=()=>v2().hide||HIDE0;
+const v2=()=>(D.desk||{}).v2||{},hidden=()=>v2().off||HIDE0;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 
 /* ---------- pictures: her own live in a private folder and open through temporary links ---------- */
@@ -191,19 +189,19 @@ function body(id){const now=new Date(),h=now.getHours(),q=Math.floor((now-new Da
     return `<section class="card moon">${moonSvg(p,r?'Moon filling up as your timer runs':phaseName(p))}<div class="rt"><p class="lbl">MoonMay time</p>${r?`<div><p class="tm" id="mt">${mmss(left(r))}</p><p class="sub" style="margin-top:6px">${r.at?'Full moon at '+new Date(Date.now()+left(r)).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Paused'}</p></div><div class="row"><button class="go" data-a="mpause">${r.at?'Pause':'Resume'}</button><button data-a="mstop">Finish</button></div>`:`<div><p class="nm">${phaseName(p)}</p><p class="sub" style="margin-top:4px">tonight's real moon</p></div><div><p class="sub" style="margin-bottom:8px">Start a timer, in minutes</p><div class="row">${[25,50,90].map(m=>`<button data-a="mstart" data-v="${m}" aria-label="Start a ${m} minute MoonMay timer">${m}</button>`).join('')}</div></div>`}<p class="sub">Today ${hm(mins(td))}<br>This week ${hm(mins(wk))}</p></div></section>`}
   if(id==='study'){const s=((D.ucsd||{}).sections||[]).find(x=>x.type==='study');const L=(s&&s.log)||[],td=L.filter(x=>iso(new Date(x.at))===T),wk=L.filter(x=>new Date(x.at)>=monday());
     return `<section class="card study"><p class="lbl">Study sessions</p><div class="nums"><div><b>${td.length}</b><span>today<br>${hm(mins(td))}</span></div><div><b>${wk.length}</b><span>this week<br>${hm(mins(wk))}</span></div></div><div class="row">${[25,50,90].map(m=>`<button data-a="study" data-v="${m}" aria-label="Count a ${m} minute study session">+ ${m} min</button>`).join('')}</div></section>`}
-  if(id==='plant')return `<section class="card" style="padding:0"><img class="cover" src="${slot('plant','monstera-room')}" alt=""></section>`;
-  if(id==='todos'){const all=todos(),dt=all.filter(o=>o.it.when).sort((a,b)=>new Date(a.it.when)-new Date(b.it.when)),list=[...dt,...all.filter(o=>!o.it.when)].slice(0,10);
+  if(id==='todos'){const all=todos(),dt=all.filter(o=>o.it.when).sort((a,b)=>new Date(a.it.when)-new Date(b.it.when)),list=[...dt,...all.filter(o=>!o.it.when)].slice(0,8);
     return `<section class="card todos"><div class="top"><p class="lbl">To do</p><span class="sub">${all.length} open</span></div>${list.length?`<ul>${list.map((o,i)=>`<li class="${i?'':'nx'}"><button class="ck" data-a="tick" data-k="${o.k}" data-si="${o.si}" data-ii="${o.ii}" data-id="${esc(o.it.id||'')}" aria-label="Mark done: ${esc(o.it.t)}"></button><div style="min-width:0"><p class="t">${esc(o.it.t)}</p><p class="sub">${o.it.when?(iso(new Date(o.it.when))<T?'<span class="od">Overdue</span>':when(o.it.when))+' · ':''}${TABS[o.k]}</p></div></li>`).join('')}</ul>`:'<p class="it fill" style="margin-top:14px">Nothing waiting. Enjoy it.</p>'}<form class="qa" data-f="todo"><input id="qt" placeholder="Add a to-do" aria-label="Add a to-do"><button class="go" type="submit">Add</button></form></section>`}
   if(id==='count')return `<section class="card" style="padding-bottom:10px"><p class="lbl">Countdown</p><ul class="cds">${counts().slice(0,3).map(c=>`<li><span>${esc(c.t)}</span><b>${dleft(c.at)}</b></li>`).join('')}</ul></section>`;
   if(id==='mood'){const s=((D.self||{}).sections||[]).find(x=>x.type==='mood2'),m=s&&((s.days||{})[T]||{}).m;return `<section class="card" style="padding:14px 18px 8px"><div class="top"><p class="lbl">How are you?</p><span class="sub">${m?FN[m-1]:''}</span></div><div class="faces">${FN.map((n,i)=>`<button data-a="mood" data-v="${i+1}" aria-label="${n}" aria-pressed="${m===i+1}"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 17v.6M26.5 17v.6" stroke-width="3"/><path d="${MOUTH[i]}"/></svg></button>`).join('')}</div></section>`}
-  if(id==='board'){const P=people(),V=(D.glow||{}).vision||VIS0.map(([f,cap])=>({img:'img/'+f+'.jpg',cap}));const rows=P.length>5?[P.slice(0,Math.ceil(P.length/2)),P.slice(Math.ceil(P.length/2))]:[P];let n=0;
-    return `<section class="card board"><p class="lbl">My people, my places, my future</p>${rows.map(R=>`<div class="ppl">${R.map(x=>{const i=n++;return `<figure style="--r:${[-1.6,1.2,-1,1.7,-1.3][i%5]}deg;--q:${[-4,3,-2,4][i%4]}deg"><img src="${esc(pic(x.r))}" alt="Someone Brenda loves"><button class="del" data-a="pdel" data-from="${x.from}" data-i="${x.i}" aria-label="Remove this photo">×</button></figure>`}).join('')||'<p class="it">Tap Edit, then add photos of the people you love.</p>'}</div>`).join('')}<div class="vis">${V.slice(0,7).map(v=>`<figure><img src="${esc(pic(v.img))}" alt="${esc(v.cap||'Vision board photo')}">${v.cap?`<figcaption>${esc(v.cap)}</figcaption>`:''}</figure>`).join('')}</div></section>`}
+  if(id==='board'){const P=people(),rows=P.length>5?[P.slice(0,Math.ceil(P.length/2)),P.slice(Math.ceil(P.length/2))]:[P];
+    return `<section class="board">${rows.map(R=>`<div class="ppl">${R.map(x=>`<figure><img src="${esc(pic(x.r))}" alt="Someone Brenda loves"><button class="del" data-a="pdel" data-from="${x.from}" data-i="${x.i}" aria-label="Remove this photo">×</button></figure>`).join('')||'<p class="it">Tap Edit, then add photos of the people you love.</p>'}</div>`).join('')}</section>`}
+  if(id==='vision'){const V=(D.glow||{}).vision||VIS0.map(([f,cap])=>({img:'img/'+f+'.jpg',cap}));return `<section class="card"><p class="lbl">Vision board</p><div class="vis">${V.slice(0,7).map(v=>`<figure><img src="${esc(pic(v.img))}" alt="${esc(v.cap||'Vision board photo')}">${v.cap?`<figcaption>${esc(v.cap)}</figcaption>`:''}</figure>`).join('')}</div></section>`}
   if(id==='week')return `<section class="card"><p class="lbl">This week</p><div class="wk">${Array.from({length:7},(_,i)=>{const d=monday();d.setDate(d.getDate()+i);const di=iso(d),e=events(di);return `<div class="${di===T?'td':''}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}<b>${d.getDate()}</b>${e.slice(0,e.length>3?2:3).map(x=>`<i title="${esc(x.t)}">${esc(x.t)}</i>`).join('')}${e.length>3?`<i>+${e.length-2} more</i>`:''}</div>`}).join('')}</div></section>`;
   if(id==='quote')return `<section class="card quote"><img class="cover" src="${slot('quote','euc-branch')}" alt=""><p class="it">${QUO[(q+3+h)%QUO.length]}</p></section>`;
   if(id==='read'){const b=(D.glow||{}).book||{};return `<section class="card read"><img src="${slot('reading','book-candle')}" alt=""><div><p class="lbl">Currently reading</p><p class="ser" style="font-size:22px;line-height:1.1;margin-top:8px">${esc(b.t||'Pick your next book')}</p><p class="sub" style="margin-top:8px">${b.of?`${b.pg||0} of ${b.of} pages`:'10 pages a night'}</p></div></section>`}
   return ''}
-const rect=id=>((v2().pos||{})[id])||BOX[id].slice(1);
-const PHOTO={hero:'home',plant:'plant',quote:'quote'};
+const rect=id=>((v2().place||{})[id])||BOX[id].slice(1);
+const PHOTO={hero:'home',quote:'quote'};
 let LAST='';
 function render(){if(!ME||drag)return;Z=Math.min(innerWidth/W0,innerHeight/H0);const st=$('stage'),fx=innerWidth/Z/W0,fy=innerHeight/Z/H0;st.style.width=innerWidth/Z+'px';st.style.height=innerHeight/Z+'px';st.style.transform=`scale(${Z})`;st.dataset.fx=fx;st.dataset.fy=fy;
   const f=document.activeElement,keep=f&&f.id==='qt'?[f.value,f.selectionStart]:null,val=$('qt')?$('qt').value:'';
@@ -217,9 +215,9 @@ function render(){if(!ME||drag)return;Z=Math.min(innerWidth/W0,innerHeight/H0);c
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,T=iso();
   if(a==='edit'){EDIT=!EDIT;render();if(EDIT)toast('Drag a box to move it. Pull its corner to resize.');return}
   if(a==='old'){location.href='desk-classic.html';return}
-  if(a==='hide')return deskSave(x=>{x.hide=[...new Set([...(x.hide||HIDE0),v])]});
-  if(a==='show')return deskSave(x=>{x.hide=(x.hide||HIDE0).filter(i=>i!==v)});
-  if(a==='reset')return deskSave(x=>{delete x.pos;delete x.hide});
+  if(a==='hide')return deskSave(x=>{x.off=[...new Set([...(x.off||HIDE0),v])]});
+  if(a==='show')return deskSave(x=>{x.off=(x.off||HIDE0).filter(i=>i!==v)});
+  if(a==='reset')return deskSave(x=>{delete x.place;delete x.off});
   if(a==='chg'||a==='addp'){SLOT=a==='addp'?'people':v;$('pick').multiple=a==='addp';$('pick').click();return}
   if(a==='pdel'){if(!confirm('Take this photo off your board?'))return;const ref=(b.dataset.from==='photos'?D.desk.photos:v2().people)[+b.dataset.i];return deskSave((x,d)=>{const L=b.dataset.from==='photos'?d.photos:x.people,i=(L||[]).indexOf(ref);if(i<0)return false;L.splice(i,1)})}
   if(a==='mstart'){wakeAudio();return deskSave(x=>{x.moon=x.moon||{};x.moon.run={id:uid(),len:+v,acc:0,at:Date.now()}})}
@@ -240,7 +238,7 @@ document.addEventListener('pointerdown',e=>{if(!EDIT)return;const el=e.target.cl
 document.addEventListener('pointermove',e=>{if(!drag)return;const fx=+$('stage').dataset.fx,fy=+$('stage').dataset.fy,g=n=>Math.round(n/6)*6,dx=(e.clientX-drag.x)/Z/fx,dy=(e.clientY-drag.y)/Z/fy,r=drag.r,n=drag.n;
   if(drag.size){n[2]=Math.max(150,Math.min(W0-r[0],g(r[2]+dx)));n[3]=Math.max(90,Math.min(H0-r[1],g(r[3]+dy)))}else{n[0]=Math.max(0,Math.min(W0-r[2],g(r[0]+dx)));n[1]=Math.max(0,Math.min(H0-r[3],g(r[1]+dy)))}
   Object.assign(drag.el.style,{left:n[0]*fx+'px',top:n[1]*fy+'px',width:n[2]*fx+'px',height:n[3]*fy+'px'})});
-const drop=()=>{if(!drag)return;const {id,n,r}=drag;drag=null;LAST='';if(n.join()===r.join())return render();D.desk=D.desk||{};(D.desk.v2=D.desk.v2||{}).pos=Object.assign({},v2().pos,{[id]:n});render();deskSave(x=>{(x.pos=x.pos||{})[id]=n})};
+const drop=()=>{if(!drag)return;const {id,n,r}=drag;drag=null;LAST='';if(n.join()===r.join())return render();D.desk=D.desk||{};(D.desk.v2=D.desk.v2||{}).place=Object.assign({},v2().place,{[id]:n});render();deskSave(x=>{(x.place=x.place||{})[id]=n})};
 document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
 addEventListener('resize',render);addEventListener('focus',()=>{if(ME&&!EDIT)load()});
 setInterval(tick,1000);setInterval(()=>{if(ME&&!EDIT)load()},30000);
