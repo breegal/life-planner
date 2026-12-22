@@ -59,7 +59,7 @@ input{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7p
 .todos li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--line)}.todos li:last-child{border:0}
 .ck{flex:none;width:21px;height:21px;padding:0;border:1.5px solid var(--sage);border-radius:50%;margin-top:1px}.ck:hover{background:var(--sage)}
 .todos .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.32}
-.todos li.nx .t{font:600 20px/1.15 var(--serif);-webkit-line-clamp:4}
+.todos li.nx .t{font:600 20px/1.15 var(--serif);-webkit-line-clamp:3}
 .od{color:#9A4B34;font-weight:700}
 .qa{display:flex;gap:7px;margin-top:8px}.qa input{flex:1}
 /* vision board */
@@ -209,6 +209,7 @@ function render(){if(!ME||drag)return;Z=Math.min(innerWidth/W0,innerHeight/H0);c
   const f=document.activeElement,keep=f&&f.id==='qt'?[f.value,f.selectionStart]:null,val=$('qt')?$('qt').value:'';
   const html=Object.keys(BOX).filter(id=>!hidden().includes(id)).map(id=>{const [x,y,w,h]=rect(id);return `<div class="box" data-id="${id}" style="left:${x*fx}px;top:${y*fy}px;width:${w*fx}px;height:${h*fy}px">${body(id)}<div class="bt">${PHOTO[id]?`<button data-a="chg" data-v="${PHOTO[id]}">Change photo</button>`:id==='board'?'<button data-a="addp">Add photos</button>':''}<button data-a="hide" data-v="${id}">Hide</button></div><div class="rz" aria-hidden="true"></div></div>`}).join('');
   if(html!==LAST){st.innerHTML=html;LAST=html;const n=$('qt');if(n&&(keep||val)){n.value=keep?keep[0]:val;if(keep){n.focus();n.setSelectionRange(keep[1],keep[1])}}}
+  document.querySelectorAll('.todos ul').forEach(u=>[...u.children].forEach((li,i)=>{li.style.display='';if(i&&li.offsetTop+li.offsetHeight>u.offsetTop+u.clientHeight+1)li.style.display='none'}));
   document.body.classList.toggle('edit',EDIT);
   $('tools').innerHTML=EDIT?`${hidden().map(id=>BOX[id]?`<button data-a="show" data-v="${id}">+ ${BOX[id][0]}</button>`:'').join('')}<button data-a="reset">Reset layout</button><button data-a="old">Old look</button><button class="go pen" data-a="edit">Done</button>`:'<button class="pen" data-a="edit">Edit</button>'}
 
