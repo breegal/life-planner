@@ -27,29 +27,27 @@ input{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7p
 .fill{flex:1;min-height:0}
 /* greeting */
 .hero{flex-direction:row;padding:0;border-radius:26px}
-.hero .tx{flex:1.25;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.hero h1{font:500 50px/1.02 var(--serif);margin-top:8px}.hero h1 em{color:var(--deep)}
+.hero .tx{flex:1.25;padding:20px 28px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.hero h1{font:500 46px/1.02 var(--serif);margin-top:8px}.hero h1 em{color:var(--deep)}
 .aff{border:1px dashed #C9CDB6;border-radius:16px;padding:12px 16px;background:#F8F8F1}
 .aff .it{font-size:23px;color:var(--ink);margin-top:5px}
 .hero .ph{flex:1;position:relative}
 .clk{position:absolute;right:16px;bottom:16px;background:rgba(255,253,250,.92);border-radius:18px;padding:12px 20px;text-align:right}
 .clk b{display:block;font:600 58px/1 var(--serif);white-space:nowrap}
 /* moon */
-.moon{background:var(--night);border-color:var(--night);color:#F1EEDF;flex-direction:row;gap:18px;align-items:center;padding:18px 20px}
+.moon{background:var(--night);border-color:var(--night);color:#F1EEDF;flex-direction:row;gap:16px;align-items:center;padding:16px 18px}.ln{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
 .moon .lbl{color:#C3CBB2}.moon .sub{color:#C3CBB2}
-.moon svg{height:100%;aspect-ratio:1;flex:none;max-width:52%}
+.moon svg{height:100%;max-height:128px;aspect-ratio:1;flex:none;max-width:40%}
 .moon .rt{flex:1;min-width:0;display:flex;flex-direction:column;height:100%;justify-content:space-between;position:relative}
-.moon .tm{font:600 58px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
-.moon .nm{font:italic 600 29px/1.08 var(--serif)}
-.moon button{background:transparent;border-color:#66725C;color:#F1EEDF}.moon button:hover{border-color:var(--moon)}
+.moon .tm{font:600 44px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.moon .nm{font:italic 600 27px/1.08 var(--serif)}
+.moon .row button{flex:1;padding:6px 0;white-space:nowrap}.moon button{font-weight:500;background:transparent;border-color:#66725C;color:#F1EEDF}.moon button:hover{border-color:var(--moon)}
 .moon button.go{background:var(--moon);border-color:var(--moon);color:var(--night)}
 .row{display:flex;gap:7px;flex-wrap:wrap}
 .tw{animation:tw 5s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
 /* study + countdown */
-.nums{display:flex;gap:10px;flex:1;margin:12px 0;min-height:0}
-.nums>div{flex:1;min-width:0;background:var(--wash);border-radius:14px;padding:6px 14px;display:flex;align-items:center;gap:10px}
-.nums b{font:600 36px/1 var(--serif);font-variant-numeric:lining-nums}
-.nums span{font-size:12px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.study{justify-content:space-between}.big{font:italic 600 23px/1 var(--serif);color:var(--deep)}.big b{font:600 40px/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums;margin-right:4px}
+.study button{font-weight:500;padding:8px 0}
 .study .row button{flex:1}
 .cds{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0;overflow:hidden}
 .cds li{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -59,17 +57,18 @@ input{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7p
 .todos li{display:flex;gap:11px;padding:5px 0;border:0}
 .ck{flex:none;width:21px;height:21px;padding:0;border:1.5px solid var(--sage);border-radius:50%;margin-top:1px}.ck:hover{background:var(--sage)}
 .todos .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.32}
-.todos .t{-webkit-line-clamp:1}
+.todos .t{-webkit-line-clamp:1}.todos li>div{flex:1;display:flex;justify-content:space-between;gap:14px;align-items:baseline}.todos .sub{white-space:nowrap}
 .od{color:#9A4B34;font-weight:700}
-.qa{display:flex;gap:7px;margin-top:8px}.qa input{flex:1}
+.qa{display:flex;gap:7px;width:56%}.qa input{flex:1}
 /* vision board */
 .board{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px}
-.ppl{display:flex;gap:18px;flex:1;min-height:0}.vis{display:flex;gap:12px;flex:1;min-height:0;margin-top:12px}
+.ppl{display:flex;gap:16px;flex:1;min-height:0}.vis{display:flex;gap:16px;flex:1;min-height:0}
 .ppl figure,.vis figure{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
 .ppl img,.vis img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%}
 .ppl img{border-radius:22px}
-.vis img{border-radius:13px;object-position:center}
-.vis figcaption{font:italic 600 14.5px/1.1 var(--serif);text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.vis img{border-radius:18px;object-position:center}
+.vis figcaption{font:italic 600 16px/1.1 var(--serif);color:var(--deep);text-align:center;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .del{display:none;position:absolute;top:auto;bottom:10px;right:14px;z-index:3;padding:0;width:26px;height:26px}.edit .del{display:block}
 /* week */
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex:1;min-height:0;margin-top:11px}
@@ -80,7 +79,7 @@ input{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7p
 /* photo cards */
 .quote{padding:0}.quote .it{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,253,250,.93);border-radius:14px;padding:10px 14px;font-size:20px;color:var(--ink);text-align:center}
 .faces{display:flex;justify-content:space-between;align-items:center;flex:1}
-.faces button{padding:0;width:42px;height:42px}.faces svg{width:100%;height:100%;display:block}.faces [aria-pressed=true]{background:var(--sage);color:#fff;border-color:var(--sage)}
+.faces button{padding:0;width:50px;height:50px;font-size:26px;line-height:1}.faces [aria-pressed=true]{background:var(--wash);border:2px solid var(--sage)}
 .read{flex-direction:row;gap:14px}.read img{height:100%;aspect-ratio:.7;object-fit:cover;border-radius:10px}
 /* editing */
 #tools{position:fixed;right:10px;bottom:8px;z-index:20;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:94vw}
@@ -111,15 +110,15 @@ const TABS={home:'Home',week:'Week',ucsd:'UCSD',med:'Med',opps:'Jobs',gs:'Girl S
 /* same daily lines as the planner, so both screens agree */
 const AFF=['I already know more than I think. I trust my practice.','I am becoming the doctor I needed.','Calm mind, steady hands, clear answers.','I do hard things gently and on purpose.','Rest is part of the plan, not a break from it.','One block at a time. That is enough.','My future patients are worth this effort.'];
 const QUO=['Discipline today, freedom tomorrow.','Progress, not perfection.','Small steps every day become a white coat.','Good things take time.','Consistency is key.','Believe in yourself.','Stay soft, study hard.','You are allowed to be a masterpiece and a work in progress.','Focus on the good.'];
-const VIS0=[['white-coat','Dr. Galindo Felix'],['la-jolla','Stay by the ocean'],['wing','See the world'],['pilates','Strong, soft body'],['study-desk','Show up daily'],['journal','Write it down']];
-const FN=['Awful','Low','Okay','Good','Great'],MOUTH=['M15 29q6-7 12 0','M15 28q6-4 12 0','M15 27h12','M15 26q6 5 12 0','M14 25q7 10 14 0z'];
+const VIS0=[['v-doctor','Dr. Galindo Felix'],['v-grad','Graduation day'],['v-beach','Stay by the ocean'],['v-travel','See the world'],['v-notebook','Show up daily'],['v-home','A calm home']];
+const FN=['Awful','Low','Okay','Good','Great'],FACES=['😣','😔','😐','🙂','🥰'];
 /* where each box sits on a 1470 x 923 screen: x, y, width, height */
 const W0=1470,H0=923;
-const BOX={hero:['Greeting',24,24,964,300],moon:['Moon timer',1006,24,440,300],board:['My people',24,342,964,306],study:['Study sessions',1006,342,440,166],todos:['To-dos',24,666,600,233],count:['Countdown',642,666,346,233],vision:['Vision board',24,666,600,233],week:['This week',1006,526,440,180],mood:['Mood',1006,724,440,110],quote:['Quote',1006,526,440,180],read:['Currently reading',1006,526,440,180]};
-const HIDE0=['vision','week','mood','quote','read'];
+const BOX={hero:['Greeting',24,24,964,236],moon:['Moon timer',1006,24,440,166],study:['Study sessions',1006,206,440,166],mood:['Mood',1006,388,440,118],board:['My people',24,276,964,250],vision:['Vision board',24,542,964,158],todos:['To-dos',24,716,600,183],count:['Countdown',640,716,348,183],week:['This week',1006,526,440,180],quote:['Quote',1006,526,440,180],read:['Currently reading',1006,526,440,180]};
+const HIDE0=['week','quote','read'];
 let D={},SEEN={},ME=null,EDIT=false,Z=1,drag=null,SLOT='',BUSY=0,TY='';
 const URLS={},PEND=new Set();let signT;
-const v2=()=>(D.desk||{}).v2||{},hidden=()=>v2().off||HIDE0;
+const v2=()=>(D.desk||{}).v2||{},hidden=()=>v2().away||HIDE0;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 
 /* ---------- pictures: her own live in a private folder and open through temporary links ---------- */
@@ -186,21 +185,21 @@ const people=()=>[...((D.desk||{}).photos||[]).map((r,i)=>({r,from:'photos',i}))
 function body(id){const now=new Date(),h=now.getHours(),q=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),T=iso();
   if(id==='hero')return `<section class="card hero"><div class="tx"><div><p class="lbl">${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p><h1>${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, <em>Brenda.</em></h1><p style="margin-top:8px;color:var(--mute);font-size:15px">${esc((D.glow||{}).motto||'Becoming the doctor I needed.')}</p></div><div class="aff"><p class="lbl" style="color:var(--deep)">Today's affirmation</p><p class="it">${AFF[q%AFF.length]}</p></div></div><div class="ph"><img class="cover" src="${slot('home','euc-vase')}" alt=""><div class="clk"><b id="clk">${clock()}</b><p class="it" style="font-size:17px;margin-top:4px">${QUO[q%QUO.length]}</p></div></div></section>`;
   if(id==='moon'){const r=run(),log=(v2().moon||{}).log||[],td=log.filter(x=>iso(new Date(x.at))===T),wk=log.filter(x=>new Date(x.at)>=monday()),p=r?.5*(1-left(r)/(r.len*6e4)):phaseNow();
-    return `<section class="card moon">${moonSvg(p,r?'Moon filling up as your timer runs':phaseName(p))}<div class="rt"><p class="lbl">MoonMay time</p>${r?`<div><p class="tm" id="mt">${mmss(left(r))}</p><p class="sub" style="margin-top:6px">${r.at?'Full moon at '+new Date(Date.now()+left(r)).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Paused'}</p></div><div class="row"><button class="go" data-a="mpause">${r.at?'Pause':'Resume'}</button><button data-a="mstop">Finish</button></div>`:`<div><p class="nm">${phaseName(p)}</p><p class="sub" style="margin-top:4px">tonight's real moon</p></div><div><p class="sub" style="margin-bottom:8px">Start a timer, in minutes</p><div class="row">${[25,50,90].map(m=>`<button data-a="mstart" data-v="${m}" aria-label="Start a ${m} minute MoonMay timer">${m}</button>`).join('')}</div></div>`}<p class="sub">Today ${hm(mins(td))}<br>This week ${hm(mins(wk))}</p></div></section>`}
+    return `<section class="card moon">${moonSvg(p,r?'Moon filling up as your timer runs':phaseName(p))}<div class="rt"><div class="top"><p class="lbl">MoonMay</p><span class="sub">This week: ${hm(mins(wk))}</span></div>${r?`<div class="ln"><b class="tm" id="mt">${mmss(left(r))}</b><span class="sub">${r.at?'full at '+new Date(Date.now()+left(r)).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'paused'}</span></div><div class="row"><button class="go" data-a="mpause">${r.at?'Pause':'Resume'}</button><button data-a="mstop">Finish</button></div>`:`<div class="ln"><b class="nm">${phaseName(p)}</b><span class="sub">tonight</span></div><div class="row">${[25,50,90].map(m=>`<button data-a="mstart" data-v="${m}" aria-label="Start a ${m} minute MoonMay timer">${m} min</button>`).join('')}</div>`}</div></section>`}
   if(id==='study'){const s=((D.ucsd||{}).sections||[]).find(x=>x.type==='study');const L=(s&&s.log)||[],td=L.filter(x=>iso(new Date(x.at))===T),wk=L.filter(x=>new Date(x.at)>=monday());
-    return `<section class="card study"><p class="lbl">Study sessions</p><div class="nums"><div><b>${td.length}</b><span>today<br>${hm(mins(td))}</span></div><div><b>${wk.length}</b><span>this week<br>${hm(mins(wk))}</span></div></div><div class="row">${[25,50,90].map(m=>`<button data-a="study" data-v="${m}" aria-label="Count a ${m} minute study session">+ ${m} min</button>`).join('')}</div></section>`}
+    return `<section class="card study"><div class="top"><p class="lbl">Study sessions</p><span class="sub">This week: ${wk.length} · ${hm(mins(wk))}</span></div><p class="big"><b>${td.length}</b> ${td.length===1?'session':'sessions'} today${td.length?' · '+hm(mins(td)):''}</p><div class="row">${[[25,'🍅'],[50,'📚'],[90,'🔥']].map(([m,e])=>`<button data-a="study" data-v="${m}" aria-label="Count a ${m} minute study session">${e} ${m} min</button>`).join('')}</div></section>`}
   if(id==='todos'){const all=todos(),dt=all.filter(o=>o.it.when).sort((a,b)=>new Date(a.it.when)-new Date(b.it.when)),list=[...dt,...all.filter(o=>!o.it.when)].slice(0,8);
-    return `<section class="card todos"><div class="top"><p class="lbl">To do</p><span class="sub">${all.length} open</span></div>${list.length?`<ul>${list.map((o,i)=>`<li class="${i?'':'nx'}"><button class="ck" data-a="tick" data-k="${o.k}" data-si="${o.si}" data-ii="${o.ii}" data-id="${esc(o.it.id||'')}" aria-label="Mark done: ${esc(o.it.t)}"></button><div style="min-width:0"><p class="t">${esc(o.it.t)}</p><p class="sub">${o.it.when?(iso(new Date(o.it.when))<T?'<span class="od">Overdue</span>':when(o.it.when))+' · ':''}${TABS[o.k]}</p></div></li>`).join('')}</ul>`:'<p class="it fill" style="margin-top:14px">Nothing waiting. Enjoy it.</p>'}<form class="qa" data-f="todo"><input id="qt" placeholder="Add a to-do" aria-label="Add a to-do"><button class="go" type="submit">Add</button></form></section>`}
+    return `<section class="card todos"><div class="top"><p class="lbl">To do <span style="font-weight:400;letter-spacing:0;text-transform:none">· ${all.length} open</span></p><form class="qa" data-f="todo"><input id="qt" placeholder="Add a to-do" aria-label="Add a to-do"><button class="go" type="submit">Add</button></form></div>${list.length?`<ul>${list.map((o,i)=>`<li class="${i?'':'nx'}"><button class="ck" data-a="tick" data-k="${o.k}" data-si="${o.si}" data-ii="${o.ii}" data-id="${esc(o.it.id||'')}" aria-label="Mark done: ${esc(o.it.t)}"></button><div style="min-width:0"><p class="t">${esc(o.it.t)}</p><p class="sub">${o.it.when?(iso(new Date(o.it.when))<T?'<span class="od">Overdue</span>':when(o.it.when))+' · ':''}${TABS[o.k]}</p></div></li>`).join('')}</ul>`:'<p class="it fill" style="margin-top:14px">Nothing waiting. Enjoy it.</p>'}</section>`}
   if(id==='count')return `<section class="card" style="padding-bottom:10px"><p class="lbl">Countdown</p><ul class="cds">${counts().slice(0,3).map(c=>`<li><span>${esc(c.t)}</span><b>${dleft(c.at)}</b></li>`).join('')}</ul></section>`;
-  if(id==='mood'){const s=((D.self||{}).sections||[]).find(x=>x.type==='mood2'),m=s&&((s.days||{})[T]||{}).m;return `<section class="card" style="padding:14px 18px 8px"><div class="top"><p class="lbl">How are you?</p><span class="sub">${m?FN[m-1]:''}</span></div><div class="faces">${FN.map((n,i)=>`<button data-a="mood" data-v="${i+1}" aria-label="${n}" aria-pressed="${m===i+1}"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 17v.6M26.5 17v.6" stroke-width="3"/><path d="${MOUTH[i]}"/></svg></button>`).join('')}</div></section>`}
+  if(id==='mood'){const s=((D.self||{}).sections||[]).find(x=>x.type==='mood2'),m=s&&((s.days||{})[T]||{}).m;return `<section class="card" style="padding:14px 18px 8px"><div class="top"><p class="lbl">How are you?</p><span class="sub">${m?FN[m-1]:''}</span></div><div class="faces">${FN.map((n,i)=>`<button data-a="mood" data-v="${i+1}" aria-label="${n}" aria-pressed="${m===i+1}">${FACES[i]}</button>`).join('')}</div></section>`}
   if(id==='board'){const P=people(),rows=P.length>5?[P.slice(0,Math.ceil(P.length/2)),P.slice(Math.ceil(P.length/2))]:[P];
     return `<section class="board">${rows.map(R=>`<div class="ppl">${R.map(x=>`<figure><img src="${esc(pic(x.r))}" alt="Someone Brenda loves"><button class="del" data-a="pdel" data-from="${x.from}" data-i="${x.i}" aria-label="Remove this photo">×</button></figure>`).join('')||'<p class="it">Tap Edit, then add photos of the people you love.</p>'}</div>`).join('')}</section>`}
-  if(id==='vision'){const V=(D.glow||{}).vision||VIS0.map(([f,cap])=>({img:'img/'+f+'.jpg',cap}));return `<section class="card"><p class="lbl">Vision board</p><div class="vis">${V.slice(0,7).map(v=>`<figure><img src="${esc(pic(v.img))}" alt="${esc(v.cap||'Vision board photo')}">${v.cap?`<figcaption>${esc(v.cap)}</figcaption>`:''}</figure>`).join('')}</div></section>`}
+  if(id==='vision'){const own=((D.glow||{}).vision||[]).filter(v=>!/^img\//.test(v.img||'')),V=[...own,...VIS0.map(([f,cap])=>({img:'img/'+f+'.jpg',cap}))].slice(0,6);return `<section class="board"><div class="vis">${V.slice(0,7).map(v=>`<figure><img src="${esc(pic(v.img))}" alt="${esc(v.cap||'Vision board photo')}">${v.cap?`<figcaption>${esc(v.cap)}</figcaption>`:''}</figure>`).join('')}</div></section>`}
   if(id==='week')return `<section class="card"><p class="lbl">This week</p><div class="wk">${Array.from({length:7},(_,i)=>{const d=monday();d.setDate(d.getDate()+i);const di=iso(d),e=events(di);return `<div class="${di===T?'td':''}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}<b>${d.getDate()}</b>${e.slice(0,e.length>3?2:3).map(x=>`<i title="${esc(x.t)}">${esc(x.t)}</i>`).join('')}${e.length>3?`<i>+${e.length-2} more</i>`:''}</div>`}).join('')}</div></section>`;
   if(id==='quote')return `<section class="card quote"><img class="cover" src="${slot('quote','euc-branch')}" alt=""><p class="it">${QUO[(q+3+h)%QUO.length]}</p></section>`;
   if(id==='read'){const b=(D.glow||{}).book||{};return `<section class="card read"><img src="${slot('reading','book-candle')}" alt=""><div><p class="lbl">Currently reading</p><p class="ser" style="font-size:22px;line-height:1.1;margin-top:8px">${esc(b.t||'Pick your next book')}</p><p class="sub" style="margin-top:8px">${b.of?`${b.pg||0} of ${b.of} pages`:'10 pages a night'}</p></div></section>`}
   return ''}
-const rect=id=>((v2().place||{})[id])||BOX[id].slice(1);
+const rect=id=>((v2().spot||{})[id])||BOX[id].slice(1);
 const PHOTO={hero:'home',quote:'quote'};
 let LAST='';
 function render(){if(!ME||drag)return;Z=Math.min(innerWidth/W0,innerHeight/H0);const st=$('stage'),fx=innerWidth/Z/W0,fy=innerHeight/Z/H0;st.style.width=innerWidth/Z+'px';st.style.height=innerHeight/Z+'px';st.style.transform=`scale(${Z})`;st.dataset.fx=fx;st.dataset.fy=fy;
@@ -215,9 +214,9 @@ function render(){if(!ME||drag)return;Z=Math.min(innerWidth/W0,innerHeight/H0);c
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,T=iso();
   if(a==='edit'){EDIT=!EDIT;render();if(EDIT)toast('Drag a box to move it. Pull its corner to resize.');return}
   if(a==='old'){location.href='desk-classic.html';return}
-  if(a==='hide')return deskSave(x=>{x.off=[...new Set([...(x.off||HIDE0),v])]});
-  if(a==='show')return deskSave(x=>{x.off=(x.off||HIDE0).filter(i=>i!==v)});
-  if(a==='reset')return deskSave(x=>{delete x.place;delete x.off});
+  if(a==='hide')return deskSave(x=>{x.away=[...new Set([...(x.away||HIDE0),v])]});
+  if(a==='show')return deskSave(x=>{x.away=(x.away||HIDE0).filter(i=>i!==v)});
+  if(a==='reset')return deskSave(x=>{delete x.spot;delete x.away});
   if(a==='chg'||a==='addp'){SLOT=a==='addp'?'people':v;$('pick').multiple=a==='addp';$('pick').click();return}
   if(a==='pdel'){if(!confirm('Take this photo off your board?'))return;const ref=(b.dataset.from==='photos'?D.desk.photos:v2().people)[+b.dataset.i];return deskSave((x,d)=>{const L=b.dataset.from==='photos'?d.photos:x.people,i=(L||[]).indexOf(ref);if(i<0)return false;L.splice(i,1)})}
   if(a==='mstart'){wakeAudio();return deskSave(x=>{x.moon=x.moon||{};x.moon.run={id:uid(),len:+v,acc:0,at:Date.now()}})}
@@ -238,7 +237,7 @@ document.addEventListener('pointerdown',e=>{if(!EDIT)return;const el=e.target.cl
 document.addEventListener('pointermove',e=>{if(!drag)return;const fx=+$('stage').dataset.fx,fy=+$('stage').dataset.fy,g=n=>Math.round(n/6)*6,dx=(e.clientX-drag.x)/Z/fx,dy=(e.clientY-drag.y)/Z/fy,r=drag.r,n=drag.n;
   if(drag.size){n[2]=Math.max(150,Math.min(W0-r[0],g(r[2]+dx)));n[3]=Math.max(90,Math.min(H0-r[1],g(r[3]+dy)))}else{n[0]=Math.max(0,Math.min(W0-r[2],g(r[0]+dx)));n[1]=Math.max(0,Math.min(H0-r[3],g(r[1]+dy)))}
   Object.assign(drag.el.style,{left:n[0]*fx+'px',top:n[1]*fy+'px',width:n[2]*fx+'px',height:n[3]*fy+'px'})});
-const drop=()=>{if(!drag)return;const {id,n,r}=drag;drag=null;LAST='';if(n.join()===r.join())return render();D.desk=D.desk||{};(D.desk.v2=D.desk.v2||{}).place=Object.assign({},v2().place,{[id]:n});render();deskSave(x=>{(x.place=x.place||{})[id]=n})};
+const drop=()=>{if(!drag)return;const {id,n,r}=drag;drag=null;LAST='';if(n.join()===r.join())return render();D.desk=D.desk||{};(D.desk.v2=D.desk.v2||{}).spot=Object.assign({},v2().spot,{[id]:n});render();deskSave(x=>{(x.spot=x.spot||{})[id]=n})};
 document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
 addEventListener('resize',render);addEventListener('focus',()=>{if(ME&&!EDIT)load()});
 setInterval(tick,1000);setInterval(()=>{if(ME&&!EDIT)load()},30000);
