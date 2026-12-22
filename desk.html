@@ -27,12 +27,12 @@ input{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7p
 .fill{flex:1;min-height:0}
 /* greeting */
 .hero{flex-direction:row;padding:0;border-radius:26px}
-.hero .tx{flex:1.25;padding:20px 28px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.hero .tx{flex:1.25;padding:16px 28px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .hero h1{font:500 46px/1.02 var(--serif);margin-top:8px}.hero h1 em{color:var(--deep)}
 .aff{border:1px dashed #C9CDB6;border-radius:16px;padding:12px 16px;background:#F8F8F1}
 .aff .it{font-size:23px;color:var(--ink);margin-top:5px}
 .hero .ph{flex:1;position:relative}
-.clk{position:absolute;right:16px;bottom:16px;background:rgba(255,253,250,.92);border-radius:18px;padding:12px 20px;text-align:right}
+.clk{position:absolute;right:14px;bottom:14px;background:rgba(255,253,250,.92);border-radius:18px;padding:12px 20px;text-align:right}
 .clk b{display:block;font:600 58px/1 var(--serif);white-space:nowrap}
 /* moon */
 .moon{background:var(--night);border-color:var(--night);color:#F1EEDF;flex-direction:row;gap:16px;align-items:center;padding:16px 18px}.ln{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
@@ -53,22 +53,24 @@ input{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7p
 .cds li{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .cds li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cds b{font:600 24px/1.1 var(--serif);color:var(--deep);white-space:nowrap;font-variant-numeric:lining-nums}
 /* to-dos */
-.todos ul{flex:1;min-height:0;overflow:hidden;margin-top:6px}
-.todos li{display:flex;gap:11px;padding:5px 0;border:0}
+.todos{padding:13px 18px 8px}.todos ul{flex:1;min-height:0;overflow:hidden;margin-top:6px}
+.todos li{display:flex;gap:11px;padding:3px 0;border:0}
 .ck{flex:none;width:21px;height:21px;padding:0;border:1.5px solid var(--sage);border-radius:50%;margin-top:1px}.ck:hover{background:var(--sage)}
 .todos .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.32}
 .todos .t{-webkit-line-clamp:1}.todos li>div{flex:1;display:flex;justify-content:space-between;gap:14px;align-items:baseline}.todos .sub{white-space:nowrap}
 .od{color:#9A4B34;font-weight:700}
 .qa{display:flex;gap:7px;width:56%}.qa input{flex:1}
 /* vision board */
-.board{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px}
-.ppl{display:flex;gap:16px;flex:1;min-height:0}.vis{display:flex;gap:16px;flex:1;min-height:0}
-.ppl figure,.vis figure{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
-.ppl img,.vis img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%}
-.ppl img{border-radius:22px}
-
-.vis img{border-radius:18px;object-position:center}
-.vis figcaption{font:italic 600 16px/1.1 var(--serif);color:var(--deep);text-align:center;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collage{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#6f6255;container-type:inline-size}
+.collage figure,.nt{position:absolute;transform:rotate(var(--r))}
+.collage figure{box-shadow:0 .1cqw .7cqw rgba(35,27,20,.34)}
+.collage img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.collage .own{z-index:1}.collage .own img{filter:saturate(.84) sepia(.1)}
+.nt{z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#F7F2E8;color:#2E2721;box-shadow:0 .15cqw .8cqw rgba(35,27,20,.32);font:600 1.85cqw/1.1 var(--serif);padding:0 .8cqw}
+.n27{background:#EFE5D6}.n27 b{font:600 8.4cqw/.86 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.02em}.n27 i{font:italic 600 2.3cqw/1 var(--serif);margin-top:.9cqw}
+.amo{font-style:italic;font-size:1.9cqw;background:#EBD3CF}.stk{background:#EFE3BE;font:500 1.35cqw/1.25 var(--sans)}
+.doc{font-size:2.05cqw;border-radius:1.4cqw}.god{font-size:1.6cqw;color:#6A452E}
+.scr{background:none;box-shadow:none;color:#fff;font:400 3cqw/1 'Allura',cursive;text-shadow:0 0 .9cqw rgba(0,0,0,.75);white-space:nowrap}.scr.sm{font-size:2.4cqw}.scr.dk{color:#2E2721;font-size:2.55cqw;text-shadow:0 0 .7cqw #fff,0 0 .7cqw #fff}
 .del{display:none;position:absolute;top:auto;bottom:10px;right:14px;z-index:3;padding:0;width:26px;height:26px}.edit .del{display:block}
 /* week */
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex:1;min-height:0;margin-top:11px}
@@ -110,11 +112,16 @@ const TABS={home:'Home',week:'Week',ucsd:'UCSD',med:'Med',opps:'Jobs',gs:'Girl S
 /* same daily lines as the planner, so both screens agree */
 const AFF=['I already know more than I think. I trust my practice.','I am becoming the doctor I needed.','Calm mind, steady hands, clear answers.','I do hard things gently and on purpose.','Rest is part of the plan, not a break from it.','One block at a time. That is enough.','My future patients are worth this effort.'];
 const QUO=['Discipline today, freedom tomorrow.','Progress, not perfection.','Small steps every day become a white coat.','Good things take time.','Consistency is key.','Believe in yourself.','Stay soft, study hard.','You are allowed to be a masterpiece and a work in progress.','Focus on the good.'];
-const VIS0=[['v-doctor','Dr. Galindo Felix'],['v-grad','Graduation day'],['v-beach','Stay by the ocean'],['v-travel','See the world'],['v-notebook','Show up daily'],['v-home','A calm home']];
+/* the collage, on a 964 x 464 sheet: photo, x, y, width, height, tilt. A number is a spot for one of her own photos, with a stand-in until it is filled */
+const COL=[['doctor',-6,-6,160,180,0],['surgery',144,-6,186,180,0],['window',508,-6,128,184,.8],['tulips',628,-6,138,164,-.6],['library',756,-6,216,142,0],
+['brain',-6,160,150,132,.6],['bookcup',134,122,140,150,-1],['mri',250,166,150,150,.8],['paris',752,128,116,196,.6],[4,860,130,110,150,-.8,'grad'],
+['scope',160,258,150,112,.5],['iced',164,356,124,116,0],['anatomy',280,300,138,172,-.6],['beach',408,308,186,164,.4],['peony',584,318,126,154,-.6],['planner',700,304,150,168,.8],[5,838,268,134,112,.5,'home'],['positano',838,370,134,102,0],
+[1,316,-8,202,190,-1.2,'candle'],[2,590,140,176,186,1.3,'pilates'],[3,-8,278,182,196,-1,'sunset']];
+const NOTES=[['n27',376,166,214,148,-1.4,'<b>2027</b><i>is my year</i>'],['doc',84,232,170,56,-2,"I'm going to be a doctor."],['amo',462,148,74,34,3,'te amo.'],['stk',694,276,112,74,2.4,'discipline today, freedom tomorrow'],['god',800,246,150,48,-1.6,'God put that dream there for a reason'],['scr dk',8,134,136,30,-4,'Dr. Galindo Felix'],['scr sm',838,430,112,28,-3,'see the world']];
 const FN=['Awful','Low','Okay','Good','Great'],FACES=['😣','😔','😐','🙂','🥰'];
 /* where each box sits on a 1470 x 923 screen: x, y, width, height */
 const W0=1470,H0=923;
-const BOX={hero:['Greeting',24,24,964,236],moon:['Moon timer',1006,24,440,166],study:['Study sessions',1006,206,440,166],mood:['Mood',1006,388,440,118],board:['My people',24,276,964,250],vision:['Vision board',24,542,964,158],todos:['To-dos',24,716,600,183],count:['Countdown',640,716,348,183],week:['This week',1006,526,440,180],quote:['Quote',1006,526,440,180],read:['Currently reading',1006,526,440,180]};
+const BOX={hero:['Greeting',24,24,964,216],moon:['Moon timer',1006,24,440,166],study:['Study sessions',1006,206,440,166],mood:['Mood',1006,388,440,118],board:['Vision board',24,256,964,464],todos:['To-dos',24,736,600,163],count:['Countdown',640,736,348,163],week:['This week',1006,526,440,180],quote:['Quote',1006,526,440,180],read:['Currently reading',1006,526,440,180]};
 const HIDE0=['week','quote','read'];
 let D={},SEEN={},ME=null,EDIT=false,Z=1,drag=null,SLOT='',BUSY=0,TY='';
 const URLS={},PEND=new Set();let signT;
@@ -192,14 +199,14 @@ function body(id){const now=new Date(),h=now.getHours(),q=Math.floor((now-new Da
     return `<section class="card todos"><div class="top"><p class="lbl">To do <span style="font-weight:400;letter-spacing:0;text-transform:none">· ${all.length} open</span></p><form class="qa" data-f="todo"><input id="qt" placeholder="Add a to-do" aria-label="Add a to-do"><button class="go" type="submit">Add</button></form></div>${list.length?`<ul>${list.map((o,i)=>`<li class="${i?'':'nx'}"><button class="ck" data-a="tick" data-k="${o.k}" data-si="${o.si}" data-ii="${o.ii}" data-id="${esc(o.it.id||'')}" aria-label="Mark done: ${esc(o.it.t)}"></button><div style="min-width:0"><p class="t">${esc(o.it.t)}</p><p class="sub">${o.it.when?(iso(new Date(o.it.when))<T?'<span class="od">Overdue</span>':when(o.it.when))+' · ':''}${TABS[o.k]}</p></div></li>`).join('')}</ul>`:'<p class="it fill" style="margin-top:14px">Nothing waiting. Enjoy it.</p>'}</section>`}
   if(id==='count')return `<section class="card" style="padding-bottom:10px"><p class="lbl">Countdown</p><ul class="cds">${counts().slice(0,3).map(c=>`<li><span>${esc(c.t)}</span><b>${dleft(c.at)}</b></li>`).join('')}</ul></section>`;
   if(id==='mood'){const s=((D.self||{}).sections||[]).find(x=>x.type==='mood2'),m=s&&((s.days||{})[T]||{}).m;return `<section class="card" style="padding:14px 18px 8px"><div class="top"><p class="lbl">How are you?</p><span class="sub">${m?FN[m-1]:''}</span></div><div class="faces">${FN.map((n,i)=>`<button data-a="mood" data-v="${i+1}" aria-label="${n}" aria-pressed="${m===i+1}">${FACES[i]}</button>`).join('')}</div></section>`}
-  if(id==='board'){const P=people(),rows=P.length>5?[P.slice(0,Math.ceil(P.length/2)),P.slice(Math.ceil(P.length/2))]:[P];
-    return `<section class="board">${rows.map(R=>`<div class="ppl">${R.map(x=>`<figure><img src="${esc(pic(x.r))}" alt="Someone Brenda loves"><button class="del" data-a="pdel" data-from="${x.from}" data-i="${x.i}" aria-label="Remove this photo">×</button></figure>`).join('')||'<p class="it">Tap Edit, then add photos of the people you love.</p>'}</div>`).join('')}</section>`}
-  if(id==='vision'){const own=((D.glow||{}).vision||[]).filter(v=>!/^img\//.test(v.img||'')),V=[...own,...VIS0.map(([f,cap])=>({img:'img/'+f+'.jpg',cap}))].slice(0,6);return `<section class="board"><div class="vis">${V.slice(0,7).map(v=>`<figure><img src="${esc(pic(v.img))}" alt="${esc(v.cap||'Vision board photo')}">${v.cap?`<figcaption>${esc(v.cap)}</figcaption>`:''}</figure>`).join('')}</div></section>`}
+  if(id==='board'){const mine=[...people(),...((D.glow||{}).vision||[]).filter(v=>!/^img\//.test(v.img||'')).map(v=>({r:v.img,cap:v.cap}))];
+    const at=(x,y,w,h,r)=>`left:${x/9.64}%;top:${y/4.64}%;width:${w/9.64}%;height:${h/4.64}%;--r:${r}deg`;
+    return `<section class="collage">${COL.map(c=>{const m=typeof c[0]==='number'&&mine[c[0]-1];return `<figure class="${m?'own':''}" style="${at(...c.slice(1,6))}"><img src="${m?esc(pic(m.r)):'soft/img/c-'+(typeof c[0]==='number'?c[6]:c[0])+'.jpg'}" alt="${m?esc(m.cap||'Someone Brenda loves'):''}">${m&&m.from?`<button class="del" data-a="pdel" data-from="${m.from}" data-i="${m.i}" aria-label="Remove this photo">×</button>`:''}</figure>`}).join('')}${NOTES.map(n=>`<p class="nt ${n[0]}" style="${at(...n.slice(1,6))}">${n[6]}</p>`).join('')}</section>`}
   if(id==='week')return `<section class="card"><p class="lbl">This week</p><div class="wk">${Array.from({length:7},(_,i)=>{const d=monday();d.setDate(d.getDate()+i);const di=iso(d),e=events(di);return `<div class="${di===T?'td':''}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}<b>${d.getDate()}</b>${e.slice(0,e.length>3?2:3).map(x=>`<i title="${esc(x.t)}">${esc(x.t)}</i>`).join('')}${e.length>3?`<i>+${e.length-2} more</i>`:''}</div>`}).join('')}</div></section>`;
   if(id==='quote')return `<section class="card quote"><img class="cover" src="${slot('quote','euc-branch')}" alt=""><p class="it">${QUO[(q+3+h)%QUO.length]}</p></section>`;
   if(id==='read'){const b=(D.glow||{}).book||{};return `<section class="card read"><img src="${slot('reading','book-candle')}" alt=""><div><p class="lbl">Currently reading</p><p class="ser" style="font-size:22px;line-height:1.1;margin-top:8px">${esc(b.t||'Pick your next book')}</p><p class="sub" style="margin-top:8px">${b.of?`${b.pg||0} of ${b.of} pages`:'10 pages a night'}</p></div></section>`}
   return ''}
-const rect=id=>((v2().spot||{})[id])||BOX[id].slice(1);
+const rect=id=>((v2().grid||{})[id])||BOX[id].slice(1);
 const PHOTO={hero:'home',quote:'quote'};
 let LAST='';
 function render(){if(!ME||drag)return;Z=Math.min(innerWidth/W0,innerHeight/H0);const st=$('stage'),fx=innerWidth/Z/W0,fy=innerHeight/Z/H0;st.style.width=innerWidth/Z+'px';st.style.height=innerHeight/Z+'px';st.style.transform=`scale(${Z})`;st.dataset.fx=fx;st.dataset.fy=fy;
@@ -216,7 +223,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
   if(a==='old'){location.href='desk-classic.html';return}
   if(a==='hide')return deskSave(x=>{x.away=[...new Set([...(x.away||HIDE0),v])]});
   if(a==='show')return deskSave(x=>{x.away=(x.away||HIDE0).filter(i=>i!==v)});
-  if(a==='reset')return deskSave(x=>{delete x.spot;delete x.away});
+  if(a==='reset')return deskSave(x=>{delete x.grid;delete x.away});
   if(a==='chg'||a==='addp'){SLOT=a==='addp'?'people':v;$('pick').multiple=a==='addp';$('pick').click();return}
   if(a==='pdel'){if(!confirm('Take this photo off your board?'))return;const ref=(b.dataset.from==='photos'?D.desk.photos:v2().people)[+b.dataset.i];return deskSave((x,d)=>{const L=b.dataset.from==='photos'?d.photos:x.people,i=(L||[]).indexOf(ref);if(i<0)return false;L.splice(i,1)})}
   if(a==='mstart'){wakeAudio();return deskSave(x=>{x.moon=x.moon||{};x.moon.run={id:uid(),len:+v,acc:0,at:Date.now()}})}
@@ -237,7 +244,7 @@ document.addEventListener('pointerdown',e=>{if(!EDIT)return;const el=e.target.cl
 document.addEventListener('pointermove',e=>{if(!drag)return;const fx=+$('stage').dataset.fx,fy=+$('stage').dataset.fy,g=n=>Math.round(n/6)*6,dx=(e.clientX-drag.x)/Z/fx,dy=(e.clientY-drag.y)/Z/fy,r=drag.r,n=drag.n;
   if(drag.size){n[2]=Math.max(150,Math.min(W0-r[0],g(r[2]+dx)));n[3]=Math.max(90,Math.min(H0-r[1],g(r[3]+dy)))}else{n[0]=Math.max(0,Math.min(W0-r[2],g(r[0]+dx)));n[1]=Math.max(0,Math.min(H0-r[3],g(r[1]+dy)))}
   Object.assign(drag.el.style,{left:n[0]*fx+'px',top:n[1]*fy+'px',width:n[2]*fx+'px',height:n[3]*fy+'px'})});
-const drop=()=>{if(!drag)return;const {id,n,r}=drag;drag=null;LAST='';if(n.join()===r.join())return render();D.desk=D.desk||{};(D.desk.v2=D.desk.v2||{}).spot=Object.assign({},v2().spot,{[id]:n});render();deskSave(x=>{(x.spot=x.spot||{})[id]=n})};
+const drop=()=>{if(!drag)return;const {id,n,r}=drag;drag=null;LAST='';if(n.join()===r.join())return render();D.desk=D.desk||{};(D.desk.v2=D.desk.v2||{}).grid=Object.assign({},v2().grid,{[id]:n});render();deskSave(x=>{(x.grid=x.grid||{})[id]=n})};
 document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
 addEventListener('resize',render);addEventListener('focus',()=>{if(ME&&!EDIT)load()});
 setInterval(tick,1000);setInterval(()=>{if(ME&&!EDIT)load()},30000);
