@@ -186,7 +186,7 @@ function counts(){const seen=new Set(),o=secs().filter(o=>o.s.type==='countdown'
   if(o.length<3)o.push({t:'New Year '+y,at:y+'-01-01T00:00'});return o.sort((a,b)=>new Date(a.at)-new Date(b.at))}
 const dleft=at=>{const n=Math.round((new Date(iso(new Date(at))+'T12:00')-new Date(iso()+'T12:00'))/864e5);return n<=0?'Today':n+(n===1?' day':' days')};
 function events(di){const o=[];secs().forEach(({s})=>{if(['weekgrid','tasker','workcal'].includes(s.type))(s.blocks||[]).forEach(b=>{if(b.d===di&&b.t&&!b.brk)o.push({s:b.s||'',t:b.t})})});((((D.glowcal||{}).cal||(D.glow||{}).cal||{})[di])||[]).forEach(e=>{if(!o.some(x=>x.s===e.s&&x.t===e.t))o.push(e)});return o.sort((a,b)=>String(a.s).localeCompare(String(b.s)))}
-const people=()=>[...((D.desk||{}).photos||[]).map((r,i)=>({r,from:'photos',i})),...(v2().people||[]).map((r,i)=>({r,from:'people',i}))];
+const people=()=>{const a=[...((D.desk||{}).photos||[]).map((r,i)=>({r,from:'photos',i})),...(v2().people||[]).map((r,i)=>({r,from:'people',i}))];const l=v2().lead;if(l)a[0]={r:l,from:'lead',i:0};return a};
 
 /* ---------- the boxes ---------- */
 function body(id){const now=new Date(),h=now.getHours(),q=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),T=iso();
@@ -225,7 +225,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
   if(a==='show')return deskSave(x=>{x.away=(x.away||HIDE0).filter(i=>i!==v)});
   if(a==='reset')return deskSave(x=>{delete x.grid;delete x.away});
   if(a==='chg'||a==='addp'){SLOT=a==='addp'?'people':v;$('pick').multiple=a==='addp';$('pick').click();return}
-  if(a==='pdel'){if(!confirm('Take this photo off your board?'))return;const ref=(b.dataset.from==='photos'?D.desk.photos:v2().people)[+b.dataset.i];return deskSave((x,d)=>{const L=b.dataset.from==='photos'?d.photos:x.people,i=(L||[]).indexOf(ref);if(i<0)return false;L.splice(i,1)})}
+  if(a==='pdel'){if(!confirm('Take this photo off your board?'))return;if(b.dataset.from==='lead')return deskSave(x=>{delete x.lead});const ref=(b.dataset.from==='photos'?D.desk.photos:v2().people)[+b.dataset.i];return deskSave((x,d)=>{const L=b.dataset.from==='photos'?d.photos:x.people,i=(L||[]).indexOf(ref);if(i<0)return false;L.splice(i,1)})}
   if(a==='mstart'){wakeAudio();return deskSave(x=>{x.moon=x.moon||{};x.moon.run={id:uid(),len:+v,acc:0,at:Date.now()}})}
   if(a==='mpause'){wakeAudio();return deskSave(x=>{const r=(x.moon||{}).run;if(!r)return false;if(r.at){r.acc=(r.acc||0)+Date.now()-r.at;r.at=null}else r.at=Date.now()})}
   if(a==='mstop')return finish(true);
